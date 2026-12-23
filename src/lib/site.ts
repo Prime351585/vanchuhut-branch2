@@ -5,7 +5,7 @@ export const site = {
   phoneDisplay: '+91 99711 35534',
   whatsapp: '919971135534',
   email: 'vanchuhut@gmail.com',
-  street: 'Santosh Medical Intersection, Block H, Pratap Vihar',
+  street: 'H-70, Sector 12, Santosh Medical Intersection, Pratap Vihar',
   city: 'Ghaziabad',
   region: 'Uttar Pradesh',
   postalCode: '201009',

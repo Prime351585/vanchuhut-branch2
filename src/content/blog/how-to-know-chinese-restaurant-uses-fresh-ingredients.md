@@ -1,6 +1,6 @@
 ---
 title: "How to Know If a Chinese Restaurant Uses Fresh Ingredients"
-metaTitle: "How to Know If a Chinese Restaurant Uses Fresh Ingredients | Vanchu Hut"
+metaTitle: "How to Tell If a Chinese Restaurant Uses Fresh Food"
 description: "Learn how to know if a Chinese restaurant in Ghaziabad uses fresh ingredients. Discover signs of hygiene, quality vegetables, and safe food practices."
 publishDate: 2026-02-23
 image: "../../assets/blogImages/Blog31.jpg"

@@ -1,7 +1,7 @@
 ---
 title: "Top 10 Popular Chinese Dishes at Vanchu Hut"
-metaTitle: "Top 10 Popular Chinese Dishes at Vanchu Hut Ghaziabad | Pratap Vihar"
-description: "Discover the top 10 popular Chinese dishes at Vanchu Hut in Pratap Vihar, Ghaziabad. From chilli potato and momos to chowmein and Manchurian, explore customer favorites."
+metaTitle: "Top 10 Dishes at Vanchu Hut, Ghaziabad"
+description: "The top 10 dishes at Vanchu Hut in Pratap Vihar, Ghaziabad: chilli potato, momos, chowmein, fried rice, Manchurian and more customer favourites."
 publishDate: 2026-03-11
 image: "../../assets/blogImages/Blog32.webp"
 imageAlt: "Top 10 Popular Chinese Dishes at Vanchu Hut Ghaziabad"
@@ -72,7 +72,7 @@ Absolutely. Vanchu Hut offers convenient takeaway and online ordering options so
 
 ### 4\. Where is Vanchu Hut located in Ghaziabad?
 
-Vanchu Hut is located at Santosh Medical Intersection, Block H, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. You can also reach them at +91 9971135534.
+Vanchu Hut is located at H-70, Sector 12, Santosh Medical Intersection, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. You can also reach them at +91 9971135534.
 
 ### 5\. Is Vanchu Hut good for family dining?
 

@@ -1,7 +1,7 @@
 ---
 title: "What Should You Order Together at a Chinese Restaurant? The Ultimate Chinese Food Pairing Guide"
-metaTitle: "What Should You Order Together at a Chinese Restaurant? The Ultimate Chinese Food Pairing Guide"
-description: "Learn what dishes to order together at a Chinese restaurant, from soups and starters to noodles, fried rice, momos, and Manchurian combinations for couples, families, and groups."
+metaTitle: "Chinese Food Pairing Guide: What to Order Together"
+description: "What to order together at a Chinese restaurant: soups, starters, noodles, fried rice, momos and Manchurian combinations for couples, families and groups."
 publishDate: 2026-05-12
 image: "../../assets/blogImages/Blog36.webp"
 imageAlt: "Chinese Food Pairing Guide"

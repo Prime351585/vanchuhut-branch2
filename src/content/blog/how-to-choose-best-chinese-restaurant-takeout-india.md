@@ -1,6 +1,6 @@
 ---
 title: "How to Choose the Best Chinese Restaurant for Takeout in India: A Complete Guide"
-metaTitle: "Best Chinese Restaurant for Takeout in India | Complete Guide | Vanchu Hut"
+metaTitle: "How to Choose Chinese Takeout in India | Vanchu Hut"
 description: "Discover how to choose the best Chinese restaurant for takeout in India. Tips on authenticity, menu variety, hygiene, delivery, and reviews."
 publishDate: 2025-10-21
 image: "../../assets/blogImages/blog23.webp"

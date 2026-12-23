@@ -1,7 +1,7 @@
 ---
 title: "Diving into Delicious: The 4 Most-Ordered Customer Favourites at Vanchu Hut"
-metaTitle: "4 Most-Ordered Customer Favourites at Vanchu Hut | Best Chinese Food Pratap Vihar"
-description: "Craving the best Chinese food in Pratap Vihar, Ghaziabad? Discover the top 4 customer-favourite dishes at Vanchu Hut, from spicy Chilli Potato to classic Veg Chowmein. Order now!"
+metaTitle: "Our 4 Most-Ordered Dishes | Vanchu Hut, Pratap Vihar"
+description: "The four dishes customers order most at Vanchu Hut in Pratap Vihar, Ghaziabad, from spicy chilli potato to classic veg chowmein, and why they keep coming back."
 publishDate: 2025-09-14
 image: "../../assets/blogImages/blog20.webp"
 imageAlt: "The 4 Most-Ordered Customer Favourites at Vanchu Hut"

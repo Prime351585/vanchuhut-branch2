@@ -1,7 +1,7 @@
 ---
 title: "How to Choose the Best Chinese Restaurant in Ghaziabad for a Perfect Family Dinner"
-metaTitle: "Best Chinese Restaurant in Ghaziabad for Family Dinner | Vanchu Hut"
-description: "Planning a family dinner out in Ghaziabad? Discover expert tips to help you choose the right Chinese restaurant that blends taste, ambiance, and value for an unforgettable dining experience."
+metaTitle: "Best Chinese Restaurant in Ghaziabad for Family Dinner"
+description: "Planning a family dinner in Ghaziabad? How to choose a Chinese restaurant that suits everyone, from location and menu to prices, reviews and seating."
 publishDate: 2025-07-26
 image: "../../assets/blogImages/blog17.jpeg"
 imageAlt: "Family dining at a Chinese restaurant in Ghaziabad"

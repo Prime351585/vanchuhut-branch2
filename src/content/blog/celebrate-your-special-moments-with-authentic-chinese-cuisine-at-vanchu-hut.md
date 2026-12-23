@@ -1,7 +1,7 @@
 ---
 title: "Celebrate Your Special Moments with Authentic Chinese Cuisine at Vanchu Hut"
-metaTitle: "Top Chinese Dishes You Can't Miss at Vanchu Hut – Best Chinese Food in Pratap Vihar"
-description: "Explore the must-try Chinese dishes at Vanchu Hut. From Hakka Noodles to Honey Chilli Potato, discover the best Chinese food in Pratap Vihar, Ghaziabad. Affordable, delicious, and perfect for any occasion!"
+metaTitle: "Chinese Food for Birthdays & Celebrations | Vanchu Hut"
+description: "Celebrating in Ghaziabad? See why Chinese food suits birthdays and family occasions, and which Vanchu Hut dishes to order, from Hakka noodles to chilli potato."
 publishDate: 2024-11-23
 image: "../../assets/blogImages/blog2.webp"
 imageAlt: "Delicious Chinese dishes at Vanchu Hut"

@@ -1,6 +1,6 @@
 ---
 title: "Discovering the Flavourful Realm of Fried Rice and Manchurian"
-metaTitle: "Fried Rice and Manchurian: Tips for Cooking, Recipes, and Vanchu Hut Review"
+metaTitle: "Fried Rice and Manchurian: Cooking Tips | Vanchu Hut"
 description: "Learn how to make fried rice and manchurian, get tips, and find out the best Chinese restaurant in Ghaziabad. Read here!"
 publishDate: 2025-02-23
 image: "../../assets/blogImages/blog8.webp"

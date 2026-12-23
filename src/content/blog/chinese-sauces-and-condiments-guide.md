@@ -1,6 +1,6 @@
 ---
 title: "The Complete Guide to Chinese Sauces and Condiments"
-metaTitle: "The Complete Guide to Chinese Sauces and Condiments | Vanchu Hut"
+metaTitle: "Guide to Chinese Sauces and Condiments | Vanchu Hut"
 description: "Learn about Chinese sauces and condiments like soy, Schezwan, hoisin, oyster sauce, chilli oil, and vinegar with this complete Vanchu Hut guide."
 publishDate: 2026-07-17
 image: "../../assets/blogImages/Blog39.webp"

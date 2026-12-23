@@ -1,7 +1,7 @@
 ---
 title: "Why Chaap is a Favorite for Veg Chinese Food Lovers – A Delicious Journey"
-metaTitle: "Why Veg Chaap is Favorite for Chinese Food Lovers | Vanchu Hut Ghaziabad"
-description: "Discover why Veg Chaap is a top choice for Chinese food lovers. Explore its bold flavors, popular dishes, health benefits, and the best place to try it in India."
+metaTitle: "Why Chinese Food Lovers Love Veg Chaap | Vanchu Hut"
+description: "Why veg chaap is a favourite with Chinese food lovers: its bold flavours, popular dishes, how to cook it at home, and where to try it in Ghaziabad."
 publishDate: 2025-12-14
 image: "../../assets/blogImages/blog26.webp"
 imageAlt: "Why Veg Chaap is Favorite for Chinese Food Lovers"

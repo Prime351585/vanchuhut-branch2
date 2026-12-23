@@ -1,6 +1,6 @@
 ---
 title: "Top 5 Spicy Indo-Chinese Dishes You Need to Try in Ghaziabad"
-metaTitle: "Top 5 Spicy Indo-Chinese Dishes in Ghaziabad | Vanchu Hut Best Chinese Restaurant"
+metaTitle: "Top 5 Spicy Indo-Chinese Dishes in Ghaziabad | Vanchu Hut"
 description: "Learn about the top 5 spicy Indo-Chinese dishes in Ghaziabad at Vanchu Hut. From Veg Manchurian to Hot & Sour Soup, enjoy bold flavors, dine-in or delivery."
 publishDate: 2025-11-12
 image: "../../assets/blogImages/blog24.webp"

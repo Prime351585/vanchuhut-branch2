@@ -12,8 +12,8 @@ const faqs = [
 ];
 const schema = [{ '@type': 'FAQPage', '@id': `${Astro.site}servicearea/#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
-<Layout crumbs={[['Pratap Vihar', '/servicearea/']]} schema={schema} title="Chinese Food in Pratap Vihar: Dine In, Takeaway, Delivery | Vanchu Hut" description="Chinese food in Pratap Vihar, Ghaziabad from Vanchu Hut. Eat in, pick up, or send your location on WhatsApp to check delivery to your area.">
-  <PageHead title="Chinese food in Pratap Vihar"><p>Eat with us in Block H, pick up on your way home, or ask us to deliver.</p></PageHead>
+<Layout crumbs={[['Pratap Vihar', '/servicearea/']]} schema={schema} title="Chinese Food in Pratap Vihar, Ghaziabad | Vanchu Hut" description="Chinese food in Pratap Vihar, Ghaziabad from Vanchu Hut. Eat in, pick up, or send your location on WhatsApp to check delivery to your area.">
+  <PageHead title="Chinese food in Pratap Vihar"><p>Eat with us in Sector 12, pick up on your way home, or ask us to deliver.</p></PageHead>
   <section class="wrap ways">
     <div><h2 class="display d3">Eat in</h2><p>Family tables, paper lanterns and food that comes out hot.</p><a class="link" href="/reservation/">Book a table</a></div>
     <div><h2 class="display d3">Pick up</h2><p>Send your order ahead on WhatsApp and we’ll tell you when it’s ready.</p><a class="link" href="/menu/">Start an order</a></div>

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import front from '../../assets/blogImages/blog1.webp';
+import front from '../../assets/real/shopfront.webp';
 import room from '../../assets/signs-wall.webp';
 const signs = [
   { han: '热爱', en: 'Passion', line: 'Hot from our kitchen, straight to your table.' },
@@ -24,7 +24,7 @@ const signs = [
       ))}
     </ul>
     <div class="photos">
-      <figure class="front"><Image src={front} alt="The Vanchu Hut shopfront in Pratap Vihar at dusk, with its lit sign and striped awning" widths={[420, 720, 1023]} sizes="(max-width: 60rem) 90vw, 40vw" /><figcaption>Look for the striped awning in Block H.</figcaption></figure>
+      <figure class="front"><Image src={front} alt="The red Vanchu Hut shopfront in Pratap Vihar, with its big sign and striped awning" widths={[420, 720, 1080]} sizes="(max-width: 60rem) 90vw, 40vw" /><figcaption>Look for the striped awning in Sector 12.</figcaption></figure>
       <figure class="room"><Image src={room} alt="Paper lanterns and the three neon signs on the dining room wall at Vanchu Hut" widths={[480, 900, 1500]} sizes="(max-width: 60rem) 90vw, 52vw" /><figcaption>The real ones, with the lanterns.</figcaption></figure>
     </div>
   </div>
@@ -44,7 +44,7 @@ const signs = [
   }
   .photos { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(1rem, 3vw, 3rem); align-items: end; }
   figure :global(img) { width: 100%; object-fit: cover; border-radius: 0.6rem 0.6rem 3rem 3rem; }
-  .front :global(img) { aspect-ratio: 1; object-position: 50% 30%; }
+  .front :global(img) { aspect-ratio: 1; object-position: 50% 38%; }
   .room :global(img) { aspect-ratio: 16 / 9; }
   figcaption { padding: 0.8rem 0.2rem 0; }
   :global(.lit-off) .disc { box-shadow: inset 0 0 0 0.35rem #12080a, inset 0 0 0 calc(0.35rem + 3px) #3b2a2c; color: #4a3638; text-shadow: none; }

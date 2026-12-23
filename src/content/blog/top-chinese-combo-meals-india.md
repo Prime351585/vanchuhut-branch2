@@ -1,7 +1,7 @@
 ---
 title: "Top Combo Meals in Chinese Restaurants in India – Must-Try Deals for Food Lovers"
-metaTitle: "Top Chinese Combo Meals in India | Best Deals at Vanchu Hut Ghaziabad"
-description: "Discover the top Chinese combo meals in India at Vanchu Hut, Ghaziabad. Enjoy veg, non-veg, and family combos offering variety, authentic flavors, and great value for money—perfect for solo diners or groups."
+metaTitle: "Top Chinese Combo Meals in India | Vanchu Hut"
+description: "Top Chinese combo meals in India: veg, non-veg and family combos, why they are good value, and how to pick the right one for yourself or a group."
 publishDate: 2025-10-14
 image: "../../assets/blogImages/blog22.webp"
 imageAlt: "Top Chinese combo meals in India at Vanchu Hut"

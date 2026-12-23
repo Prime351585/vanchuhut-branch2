@@ -1,7 +1,7 @@
 ---
 title: "Top Chinese Street Food Trends You Must Try"
-metaTitle: "Top Chinese Street Food Trends 2025 Ghaziabad | Vanchu Hut Street Food"
-description: "Explore the top Chinese street food trends in 2025 in Ghaziabad. From dumplings to chili potatoes, enjoy fusion, plant-based, and delivery-friendly dishes at Vanchu Hut."
+metaTitle: "Chinese Street Food Trends in Ghaziabad | Vanchu Hut"
+description: "Chinese street food trends in Ghaziabad, from dumplings and chilli potato to fusion and plant-based dishes, plus the classics that are still worth ordering."
 publishDate: 2025-11-24
 image: "../../assets/blogImages/blog25.webp"
 imageAlt: "Top Chinese street food trends you must try in Ghaziabad"

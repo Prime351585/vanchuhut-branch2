@@ -1,6 +1,6 @@
 ---
 title: "How to Read a Chinese Menu Like a Pro: A Beginner's Guide for Food Lovers"
-metaTitle: "How to Read a Chinese Menu Like a Pro | Beginner's Guide | Vanchu Hut"
+metaTitle: "How to Read a Chinese Menu: A Beginner’s Guide"
 description: "Confused by Chinese menus? Our beginner's guide explains appetizers, soups, mains, sauces, and spice levels to help you order confidently."
 publishDate: 2026-01-24
 image: "../../assets/blogImages/blog29.webp"

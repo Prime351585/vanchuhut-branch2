@@ -1,7 +1,7 @@
 ---
 title: "Is Chinese Food Healthy? What You Need to Know"
-metaTitle: "Is Chinese Food Healthy? Nutrition, Tips & Smart Choices | Vanchu Hut"
-description: "Curious about Chinese food's healthiness? Learn about its nutritional aspects, healthy options, and how to make smarter choices when enjoying your favorite dishes."
+metaTitle: "Is Chinese Food Healthy? What to Know | Vanchu Hut"
+description: "Is Chinese food healthy? Learn what goes into common dishes, which are lighter, what to watch out for, and how to make smarter choices when you order."
 publishDate: 2025-05-27
 image: "../../assets/blogImages/blog13.webp"
 imageAlt: "Showcasing healthy Chinese dishes available at Vanchu Hut"

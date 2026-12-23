@@ -1,7 +1,7 @@
 ---
 title: "Why Is Chinese Food So Addictive? The Science Behind the Cravings"
-metaTitle: "Why Is Chinese Food So Addictive? Understanding Food Cravings | Vanchu Hut"
-description: "Read our blog to know why Chinese food is so addictive! Explore the science of flavor, from umami and MSG to spices and textures, that makes Chinese cuisine irresistibly crave-worthy."
+metaTitle: "Why Is Chinese Food So Addictive? | Vanchu Hut"
+description: "Why is Chinese food so addictive? The science behind the cravings, from umami and MSG to spices, textures and the pull of comfort food."
 publishDate: 2025-06-11
 image: "../../assets/blogImages/blog14.jpg"
 imageAlt: "Showcasing delicious and addictive Chinese dishes from Vanchu Hut"

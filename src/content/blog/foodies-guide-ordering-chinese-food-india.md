@@ -1,7 +1,7 @@
 ---
 title: "A Foodie's Guide to Ordering Chinese Food in India"
-metaTitle: "Foodie's Guide to Ordering Chinese Food in India | Expert Tips & Must-Try Dishes"
-description: "Discover the ultimate guide to ordering Chinese food in India! Explore must-try dishes, restaurant tips, spice-level advice, and insider tricks to enjoy authentic Indo-Chinese flavors."
+metaTitle: "How to Order Chinese Food in India: A Foodie’s Guide"
+description: "A foodie’s guide to ordering Chinese food in India: must-try dishes, choosing a restaurant, getting the spice level right, and what to drink with it."
 publishDate: 2025-09-23
 image: "../../assets/blogImages/blog13.webp"
 imageAlt: "A Foodie's Guide to Ordering Chinese Food in India"

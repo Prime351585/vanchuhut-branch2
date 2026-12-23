@@ -1,7 +1,7 @@
 ---
 title: "Top 10 Vegetarian Chinese Dishes You Can't Miss in India"
-metaTitle: "Top 10 Vegetarian Chinese Dishes in India | Ultimate Foodie List | Vanchu Hut"
-description: "Discover the top 10 vegetarian Chinese dishes you can't miss in India. From street-style chowmein to American chopsuey, here's your ultimate foodie list with authentic Indo-Chinese flavors."
+metaTitle: "Top 10 Vegetarian Chinese Dishes in India | Vanchu Hut"
+description: "The top 10 vegetarian Chinese dishes in India, from street-style chowmein to American chopsuey, with tips on choosing the right one for your taste."
 publishDate: 2025-08-16
 image: "../../assets/blogImages/blog18.png"
 imageAlt: "Top 10 Vegetarian Chinese Dishes in India"

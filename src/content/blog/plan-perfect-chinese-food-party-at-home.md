@@ -58,7 +58,7 @@ Planning a Chinese food party at home doesn't have to be complicated. With the r
 
 ### Vanchu Hut
 
-**Address:** Santosh Medical Intersection, Block H Pratap Vihar, Ghaziabad, UP 201009
+**Address:** H-70, Sector 12, Santosh Medical Intersection, Pratap Vihar, Ghaziabad, UP 201009
 
 **Phone:** +91 9971135534
 

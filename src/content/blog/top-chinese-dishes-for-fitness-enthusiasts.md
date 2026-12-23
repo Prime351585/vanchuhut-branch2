@@ -1,6 +1,6 @@
 ---
 title: "Top Chinese Dishes for Fitness Enthusiasts: Healthy Options That Fuel Your Body"
-metaTitle: "Best Chinese Dishes for Fitness Enthusiasts | Healthy Options Guide"
+metaTitle: "7 Healthy Chinese Dishes for Fitness Lovers | Vanchu Hut"
 description: "Find the best Chinese dishes for fitness lovers! Healthy, protein-packed, low-fat meals that fuel your body—plus smart tips for ordering right Chinese food."
 publishDate: 2025-07-09
 image: "../../assets/blogImages/blog16.png"

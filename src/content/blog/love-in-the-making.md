@@ -1,6 +1,6 @@
 ---
 title: "Love in the Making: The Remarkable Blend of Indian and Chinese Cuisine!"
-metaTitle: "Love in the Making: The Remarkable Blend of Indian and Chinese Cuisine | Vanchu Hut"
+metaTitle: "How Chinese Food Became an Indian Favourite | Vanchu Hut"
 description: "Satiate your curiosity about Chinese food in India and why it's loved so much. Browse through the best Chinese restaurant menu in Ghaziabad at Vanchu Hut."
 publishDate: 2024-05-20
 image: "../../assets/blogImages/blog7.webp"

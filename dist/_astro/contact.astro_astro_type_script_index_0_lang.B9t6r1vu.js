@@ -1,0 +1,3 @@
+import{s as l,w as r}from"./site.DaTqNrrx.js";import{o as d}from"./time.DYYALBGf.js";const a=document.getElementById("open");a.textContent=d();a.hidden=!1;const o=document.getElementById("msg");o.addEventListener("submit",m=>{m.preventDefault();let e=null;if(o.querySelectorAll("[required]").forEach(n=>{const s=!n.value.trim();n.nextElementSibling.hidden=!s,s&&(e??=n)}),e)return e.focus();const t=new FormData(o),i=`${t.get("message")}
+
+${t.get("name")}`;m.submitter?.value==="mail"?location.href=`mailto:${l.email}?subject=${encodeURIComponent("Message from "+t.get("name"))}&body=${encodeURIComponent(i)}`:window.open(r(i),"_blank","noopener")});

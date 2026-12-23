@@ -49,6 +49,11 @@ p { text-wrap: pretty; }
 ::selection { background: var(--red); color: var(--white); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
+/* Festive extras stay out of the page unless <html data-season> matches one of their seasons (see Layout.astro) */
+html:not([data-season]) [data-festive],
+html[data-season='christmas'] [data-festive]:not([data-festive~='christmas']),
+html[data-season='eve'] [data-festive]:not([data-festive~='eve']),
+html[data-season='newyear'] [data-festive]:not([data-festive~='newyear']) { display: none; }
 
 .display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; }
 .d1 { font-size: var(--d1); }

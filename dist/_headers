@@ -7,3 +7,8 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com 'sha256-In8CJ4veNkRKhCejkG8v4HyGtmhUNJfM+1j3V5rq2m0=' 'sha256-P8RfffQb7d1UUFdzzqUZMz9lXdtOMAnQTmh8XxO7OFA=' 'sha256-ZFVZPEALpAWZXoR2HFVYELLr2jNgOMXGGWxCOa5RwYg=' 'sha256-x4k2YWzlT3b9UKMif0nNhUpdcctS3flU6gEi3knp7mU=' 'sha256-uMfs41R1GxOaOq2S9qbghOrQXLf3GRJcpdE6ij9cpNY=' 'sha256-Kf2/pfT36G89l6ZSr77DmzXiWKtZT6jROgEWuPl0rOs=' 'sha256-EAzTeHKF4bYR6JlrEPxj5Sp6rKNUH7hD83EgRYPdlKg=' 'sha256-hxWnKJ+RCeJsJlHGnPtaOmH5/6rwIls0QdwNqdDhWJo=' 'sha256-H2BwS2uTLAxeXXsKSWn2yvHVMocZ3tFB8rH85mBrwPQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.co.in; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.co.in; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=15552000
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

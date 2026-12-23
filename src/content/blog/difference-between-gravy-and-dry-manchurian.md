@@ -1,6 +1,6 @@
 ---
 title: "Gravy vs Dry Manchurian: What's the Difference & Which One Should You Choose?"
-metaTitle: "Gravy vs Dry Manchurian: What's the Difference & Which One to Choose?"
+metaTitle: "Gravy vs Dry Manchurian: What’s the Difference?"
 description: "Discover the difference between gravy and dry Manchurian. Learn which one to choose and enjoy authentic Indo-Chinese flavors at Vanchu Hut, Ghaziabad."
 publishDate: 2025-01-17
 image: "../../assets/blogImages/blog28.webp"

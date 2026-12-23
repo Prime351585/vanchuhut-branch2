@@ -49,7 +49,7 @@ const dietName = { veg: 'Vegetarian', egg: 'Contains egg', chicken: 'Non-vegetar
     {menu.map((c, i) => (
       <section id={c.slug} class="cat">
         <div class="title">
-          <div class="pic"><Image src={categoryPhoto[c.slug]} alt="" width={640} height={640} fit="cover" widths={[160, 360, 640]} sizes="(max-width: 60rem) 96px, 24vw" loading={i ? 'lazy' : 'eager'} /></div>
+          <div class="pic"><Image src={categoryPhoto[c.slug]} alt={`${c.name} at Vanchu Hut`} width={640} height={640} fit="cover" widths={[160, 360, 640]} sizes="(max-width: 60rem) 96px, 24vw" loading={i ? 'lazy' : 'eager'} /></div>
           <h2 class="display d2">{c.name}</h2>
         </div>
         <ul role="list">

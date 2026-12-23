@@ -1,7 +1,7 @@
 ---
 title: "What is the Difference Between Indian-Chinese and Authentic Chinese Dishes"
-metaTitle: "Indian-Chinese vs Authentic Chinese Food: Key Differences | Vanchu Hut"
-description: "Find the key differences between Indian-Chinese and authentic Chinese dishes. Explore variations in ingredients, cooking styles, flavor profiles, and popular recipes in this flavorful comparison."
+metaTitle: "Indian-Chinese vs Authentic Chinese Food | Vanchu Hut"
+description: "How Indian-Chinese food differs from authentic Chinese dishes: ingredients, cooking techniques, flavours and popular dishes compared side by side."
 publishDate: 2025-06-17
 image: "../../assets/blogImages/blog15.jpg"
 imageAlt: "Comparison of Indian-Chinese and authentic Chinese dishes"

@@ -1,6 +1,6 @@
 ---
 title: "The Secrets Behind Popular Chinese Dishes in Ghaziabad"
-metaTitle: "Popular Chinese Dishes in Ghaziabad | Secret Recipes & Flavors"
+metaTitle: "Secrets Behind Ghaziabad’s Popular Chinese Dishes"
 description: "Discover the secrets behind popular Chinese dishes in Ghaziabad. Learn about authentic flavors and fusion cuisine at Vanchu Hut."
 publishDate: 2024-12-24
 image: "../../assets/blogImages/blog4.webp"

@@ -104,7 +104,8 @@ export function start(panel: HTMLElement) {
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ''; say(t, true); answer(t); });
 
-  say(`Hello! ${openLine()} What can I help with?`);
-  ask(home);
+  const season = document.documentElement.dataset.season;
+  say(`${season ? (season === 'christmas' ? 'Merry Christmas!' : 'Happy New Year!') : 'Hello!'} ${openLine()} What can I help with?`);
+  ask(season ? [['Order for a party', () => diet('6+')], ...home] : home);
   ready();
 }

@@ -8,7 +8,7 @@ import ChatHelper from '../components/ChatHelper.astro';
 import shareDefault from '../assets/share.png';
 import table from '../assets/real/combo-b.webp';
 import room from '../assets/DineIn.webp';
-import front from '../assets/blogImages/blog1.webp';
+import front from '../assets/real/shopfront.webp';
 import { site } from '../lib/site';
 
 interface Props {
@@ -47,7 +47,7 @@ const restaurant = {
   url: String(Astro.site),
   logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 600, height: 416 },
   // Real photos in the three shapes Google asks for: square, 4:3 and 16:9
-  image: [await photo(table, 860, 860), await photo(room, 1200, 900), await photo(front, 1020, 574, 'top')],
+  image: [await photo(table, 860, 860), await photo(room, 1200, 900), await photo(front, 1200, 675, 'top')],
   telephone: site.phone,
   email: site.email,
   priceRange: '₹50–₹380',
@@ -132,6 +132,14 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [restaur
     <Font cssVariable="--font-text" preload />
     <Font cssVariable="--font-signs" />
     <script is:inline>
+      // Festive look, by the date in India: Christmas 15-26 Dec, New Year's Eve 27-31 Dec, New Year 1-2 Jan.
+      // It sets <html data-season>; CSS and scripts do the rest. ?season=eve shows it early, except on the live site.
+      (() => {
+        const d = new Date(Date.now() + 198e5), n = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+        const test = !location.hostname.endsWith('vanchuhut.in') && new URLSearchParams(location.search).get('season');
+        const s = test || (n >= 1227 ? 'eve' : n >= 1215 ? 'christmas' : n <= 102 ? 'newyear' : '');
+        if (['christmas', 'eve', 'newyear'].includes(s)) document.documentElement.dataset.season = s;
+      })();
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('anim');
         window.__fail = setTimeout(() => document.documentElement.classList.remove('anim'), 4000);

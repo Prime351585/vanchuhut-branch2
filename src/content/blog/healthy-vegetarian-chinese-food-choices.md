@@ -1,7 +1,7 @@
 ---
 title: "Healthy Chinese Food Choices for Vegetarians"
 metaTitle: "Healthy Chinese Food Choices for Vegetarians | Vanchu Hut"
-description: "Discover healthy Chinese food choices for vegetarians, including tofu stir-fry, vegetable dim sum, soups, and nutritious veggie dishes perfect for a balanced meal."
+description: "Healthy Chinese food choices for vegetarians, including tofu stir-fry, vegetable dim sum, soups and veggie dishes, plus tips for ordering a balanced meal."
 publishDate: 2026-03-24
 image: "../../assets/blogImages/Blog33.webp"
 imageAlt: "Healthy vegetarian Chinese dishes at Vanchu Hut"

@@ -1,6 +1,6 @@
 ---
 title: "Why Momos Are the Most Loved Street Food in India?"
-metaTitle: "Why Momos Are India's Most Loved Street Food | Vanchu Hut Pratap Vihar"
+metaTitle: "Why Momos Are India’s Most Loved Street Food"
 description: "Why do Indians love momos so much? Explore their origins, flavors, and cultural appeal—plus taste the best ones at Vanchu Hut in Pratap Vihar"
 publishDate: 2025-08-25
 image: "../../assets/blogImages/blog19.png"

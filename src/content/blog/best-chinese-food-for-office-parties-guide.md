@@ -1,7 +1,7 @@
 ---
 title: "Best Chinese Food for Office Parties: What to Order, How to Plan, and Why It Always Works"
-metaTitle: "Best Chinese Food for Office Parties: What to Order, How to Plan, and Why It Always Works"
-description: "Discover the best Chinese food for office parties with this complete guide to menu planning, dish combinations, vegetarian options, quantities, and catering tips for teams, meetings, birthdays, and workplace celebrations."
+metaTitle: "Best Chinese Food for Office Parties: What to Order"
+description: "Plan Chinese food for an office party: what to order first, how much you need, and how to cover veg and non-veg eaters at meetings and birthdays."
 publishDate: 2026-05-21
 image: "../../assets/blogImages/Blog37.webp"
 imageAlt: "Best Chinese food for office parties"

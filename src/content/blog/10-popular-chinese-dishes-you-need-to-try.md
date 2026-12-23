@@ -1,7 +1,7 @@
 ---
 title: "10 Popular Chinese Dishes You Need to Try at Vanchu Hut"
-metaTitle: "10 Popular Chinese Dishes at Vanchu Hut Ghaziabad | Must-Try Menu"
-description: "Find the 10 most popular Chinese dishes you must try at Vanchu Hut in Ghaziabad! From crispy chili potatoes to flavorful momos, experience authentic Chinese cuisine in a family-friendly setting."
+metaTitle: "10 Popular Chinese Dishes You Need to Try | Vanchu Hut"
+description: "Ten popular Chinese dishes to try at Vanchu Hut in Ghaziabad, from crispy chilli potato to momos, with a quick note on what makes each one worth ordering."
 publishDate: 2025-05-15
 image: "../../assets/blogImages/blog12.webp"
 imageAlt: "Showcasing popular Chinese dishes available at Vanchu Hut"

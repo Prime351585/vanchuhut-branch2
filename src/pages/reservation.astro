@@ -47,6 +47,8 @@ const slots = Array.from({ length: (site.closes - site.opens) * 2 - 1 }, (_, i) 
   };
   const checkDate = () => err('date', !date.value ? 'Pick a day.' : date.value < today ? 'That day has passed. Pick another.' : isDayOff(new Date(date.value + 'T00:00:00Z')) && 'We’re closed on 2nd and 4th Tuesdays. Pick another day.');
   date.addEventListener('change', checkDate);
+  const asked = new URLSearchParams(location.search).get('date');
+  if (asked && asked >= today) { date.value = asked; if (date.value) checkDate(); }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (n: string) => String(new FormData(form).get(n) || '').trim();

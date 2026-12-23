@@ -1,7 +1,7 @@
 ---
 title: "Discover the Top Dishes You Must Try at Vanchu Hut – Best Chinese Food in Pratap Vihar"
-metaTitle: "Discover the Best Chinese Food at Vanchu Hut – Top Dishes in Pratap Vihar"
-description: "Explore the top 5 must-try dishes at Vanchu Hut. From spicy Hakka Noodles to crispy Chicken Salt & Pepper, find the best Chinese food in Pratap Vihar, Ghaziabad."
+metaTitle: "Best Chinese Food in Pratap Vihar: 5 Dishes to Try"
+description: "Five must-try dishes at Vanchu Hut in Pratap Vihar, Ghaziabad, from spicy Hakka noodles to crispy chicken salt and pepper, and what to expect when you visit."
 publishDate: 2024-11-15
 image: "../../assets/blogImages/blog1.webp"
 imageAlt: "Delicious Chinese dishes at Vanchu Hut"

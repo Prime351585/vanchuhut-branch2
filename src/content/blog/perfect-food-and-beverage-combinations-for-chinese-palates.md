@@ -1,6 +1,6 @@
 ---
 title: "The Art of Pairing: Perfect Food and Beverage Combinations for Chinese Palates"
-metaTitle: "Perfect Food & Drink Pairings for Chinese Cuisine | Vanchu Hut"
+metaTitle: "Best Drinks to Pair with Chinese Food | Vanchu Hut"
 description: "Discover the best food in Ghaziabad with Vanchu Hut's expert tips on pairing Chinese cuisine with beverages. Elevate your dining experience today!"
 publishDate: 2025-04-22
 image: "../../assets/blogImages/blog11.webp"

@@ -6,7 +6,12 @@ const here = Astro.url.pathname;
 ---
 <header class="site">
   <div class="bar">
-    <a class="logo" href="/" aria-label="Vanchu Hut, home"><img src="/favicon.svg" alt="" width="600" height="416" /></a>
+    <a class="logo" href="/" aria-label="Vanchu Hut, home"><img src="/favicon.svg" alt="" width="600" height="416" />
+      {/* Drawn over the logo in its own units, so it stays on the roof at any size */}
+      <svg class="roof" viewBox="0 0 2048 1419" aria-hidden="true">
+        <path data-festive="christmas" fill="#fff" stroke="#8dbfe0" stroke-width="26" stroke-linejoin="round" d="M140 510C260 410 430 310 550 160C580 60 650 40 740 60H1310C1400 40 1470 60 1500 160C1620 310 1790 410 1910 510C1890 555 1840 550 1815 510C1780 545 1720 520 1700 455C1660 480 1590 440 1575 370C1530 385 1480 330 1455 250C1420 215 1370 190 1330 190C1310 245 1240 245 1220 190C1190 215 1120 215 1090 190C1070 260 970 260 950 190C920 215 850 215 820 190C800 245 740 245 720 190C670 190 630 215 595 250C570 330 520 385 475 370C460 440 390 480 350 455C330 520 270 545 235 510C210 550 160 555 140 510Z" />
+        <g data-festive="eve newyear" fill="#fead12" stroke="#2c0407" stroke-width="22" stroke-linejoin="round"><path class="spark" d="M1690 -30Q1715 125 1870 150Q1715 175 1690 330Q1665 175 1510 150Q1665 125 1690 -30Z" /><path class="spark late" d="M330 60Q345 155 440 170Q345 185 330 280Q315 185 220 170Q315 155 330 60Z" /></g>
+      </svg></a>
     <nav aria-label="Main">
       <ul role="list">
         {nav.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
@@ -17,6 +22,7 @@ const here = Astro.url.pathname;
     <button class="burger" type="button" aria-expanded="false" aria-controls="sheet"><span class="vh">Menu</span><i></i><i></i></button>
   </div>
   <Awning unroll={unroll} />
+  <div class="lights" data-festive="christmas eve newyear" aria-hidden="true"><i></i><i></i></div>
 </header>
 <div id="sheet" class="sheet" hidden>
   <nav aria-label="Mobile">
@@ -33,6 +39,20 @@ const here = Astro.url.pathname;
   .site { position: sticky; top: 0; z-index: 50; height: var(--header-h); margin-bottom: 0; view-transition-name: header; }
   .bar { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 2rem); padding-inline: var(--gutter); background: var(--white); }
   .logo img { height: calc(var(--header-h) - 1.1rem); width: auto; }
+  .logo { position: relative; }
+  .roof { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* Fairy lights: a wire swagged between the scallops, with a bulb where two of them meet */
+  .lights { position: absolute; inset: calc(100% + var(--awning-h) - var(--stripe) / 2 - 2px) 0 auto; height: 1.4rem; pointer-events: none; background: radial-gradient(circle at 50% calc(var(--stripe) * -0.72), #0000 calc(var(--stripe) * 0.88 - 1.5px), var(--ink) calc(var(--stripe) * 0.88 - 1px) calc(var(--stripe) * 0.88 + 0.25px), #0000 calc(var(--stripe) * 0.88 + 0.75px)) 0 0 / var(--stripe) 100% repeat-x; }
+  .lights i { position: absolute; inset: 0; background: radial-gradient(circle at 50% 0.55rem, #fff 0.16rem, #fff3b8 0.3rem, #ffc21f 0.37rem, var(--ink) 0.39rem 0.44rem, rgb(255 246 200 / 0.85) 0.46rem, #0000 0.95rem) var(--stripe) 0 / calc(var(--stripe) * 2) 100% repeat-x; }
+  .lights i + i { background-position-x: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lights i { animation: glow 3.6s ease-in-out infinite alternate; }
+    .lights i + i { animation-delay: -3.6s; }
+    .spark { transform-box: fill-box; transform-origin: center; animation: spark 2.8s ease-in-out infinite alternate; }
+    .late { animation-delay: -2.8s; }
+  }
+  @keyframes glow { to { opacity: 0.6; } }
+  @keyframes spark { to { transform: scale(0.65); } }
   nav { margin-inline: auto; }
   .site nav ul { display: flex; gap: clamp(1rem, 2.2vw, 2.25rem); }
   .site nav a { display: block; padding: 0.6rem 0; font-weight: 700; text-decoration: none; background: linear-gradient(var(--red) 0 0) 0 calc(100% - 0.4rem) / 0 3px no-repeat; transition: background-size 0.35s var(--ease); }
