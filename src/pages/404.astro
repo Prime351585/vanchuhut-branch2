@@ -1,16 +1,16 @@
 ---
-import Layout from "../layouts/Layout.astro"
-import heroImg from '../assets/LandingImage.jpg';
-import { Image } from "astro:assets";
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import rice from '../assets/plates/fried-rice.webp';
 ---
-
-<Layout title="404" description="Page not found | Oops! The page you are trying to access is currently not available.">
-    <section class="py-12 bg-white-100 font-agdasima">
-        <Image format="avif" src={heroImg} class="scale-100 w-screen h-[140px] transform -translate-y-[101px] md:-translate-y-[60px]  object-cover" alt="Decorative header - Vanchu Hut Chinese cuisine ambiance"/>
-        <div class="relative z-10 flex flex-col items-center justify-center h-[300px] text-black">
-            <h1 class="text-4xl font-bold mb-4">404</h1>
-            <p class="text-xl mb-6">Oops! The page you are trying to access is currently not available.</p>
-            <a href="/" class="px-4 py-2 bg-primary text-white rounded hover:bg-secondary transition">Go to Homepage</a>
-        </div>
-    </section>
+<Layout title="Page not found | Vanchu Hut" description="This page isn’t here. See the Vanchu Hut menu or go to the home page." noindex>
+  <section class="wrap">
+    <div><h1 class="display d1">Someone ate this page</h1><p class="lede">The link is old or mistyped. The menu is still here, though.</p><div class="acts"><a class="btn" href="/menu/">See the menu</a><a class="btn btn--line" href="/">Go to the home page</a></div></div>
+    <Image src={rice} alt="" widths={[360, 720]} sizes="(max-width: 56rem) 80vw, 40vw" />
+  </section>
 </Layout>
+<style>
+  section { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 3rem; padding-block: calc(var(--awning-h) + 4rem) 2rem; }
+  .lede { margin: 1.3rem 0 1.8rem; } .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (max-width: 56rem) { section { grid-template-columns: 1fr; } }
+</style>

@@ -1,166 +1,36 @@
 ---
-import { Image } from "astro:assets";
-import PhotosphereLayout from "../../layouts/PhotosphereLayout.astro";
-import heroImg from '../../assets/LandingImage.jpg';
-import dumplings from "../../assets/dishes/momos.webp"
-import chowmin from "../../assets/dishes/chowmin.webp"
-import pasta from "../../assets/dishes/pasta.webp"
-import FindUssection from "../../components/FindUssection.astro";
-
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import RoomTour from '../../components/RoomTour.astro';
+import PriceBoard from '../../components/home/PriceBoard.astro';
+import { site, waLink } from '../../lib/site';
+const faqs = [
+  ['Do you deliver outside Pratap Vihar?', 'Send us your location on WhatsApp and we’ll tell you if we can deliver to your area.'],
+  ['Are there vegetarian options?', 'Yes, more than half the menu. Try the veg momos, paneer chowmein, Manchurian or chilli chaap.'],
+  ['Can I book a table in advance?', 'Yes. Use the booking page and we’ll confirm on WhatsApp.'],
+  ['When are you open?', `${site.hoursDisplay}. ${site.closedNote}.`],
+];
 ---
-
-<PhotosphereLayout title="Best Chinese Restaurant in Pratap Vihar – Vanchu Hut" description="Discover delicious, authentic Chinese cuisine at Vanchu Hut in Pratap Vihar. Featuring family-friendly dining, fresh ingredients, and quick delivery. View menu & order now.">
-    
-    <section class="py-12 bg-white-100 font-agdasima">
-        <!-- Hero Section -->
-        <Image src={heroImg} class="scale-100 w-screen h-[140px] transform -translate-y-[101px] md:-translate-y-[60px] object-cover" alt="Decorative header - Vanchu Hut Chinese cuisine ambiance" />
-
-        <div class="container mx-auto px-4">
-            <!-- Intro Section -->
-            <div class="text-center mt-8">
-                <h1 class="text-4xl font-bold text-gray-800 mb-4">Authentic Chinese Cuisine in Pratap Vihar</h1>
-                <p class="text-lg text-gray-600 mb-8">Experience the Best of Chinese Delights at Vanchu Hut</p>
-                <p class="text-gray-700 mb-8">Craving mouth-watering Chinese dishes with fresh ingredients and authentic flavours? Whether you’re dining with family or enjoying a quiet meal at home, we’ve got you covered.</p>
-                <a href="/menu" class="bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition duration-300">View Menu & Order Online</a>
-            </div>
-
-            <!-- Why Choose Us Section -->
-            <div class="mt-16">
-                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Why Choose Vanchu Hut?</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="text-center">
-                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Family-Friendly Atmosphere</h3>
-                        <p class="text-gray-600">Bring your loved ones together and enjoy a cosy, welcoming dining experience. Our restaurant is perfect for family dinners, friendly outings or catching up over delicious Chinese food.</p>
-                    </div>
-                    <div class="text-center">
-                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Fresh, High-Quality Ingredients</h3>
-                        <p class="text-gray-600">Every dish at Vanchu Hut is made using the freshest, locally-sourced ingredients, ensuring unbeatable taste and quality in every bite.</p>
-                    </div>
-                    <div class="text-center">
-                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Convenient Takeout & Delivery</h3>
-                        <p class="text-gray-600">Prefer dining at home? Enjoy the same authentic flavours delivered straight to your doorstep or simply pick up your order for a hassle-free experience.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Signature Dishes Section -->
-            <div class="mt-16">
-                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Signature Dishes You'll Love</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="text-center">
-                        <Image src={dumplings} class="w-full h-48 object-cover rounded-lg mb-4" alt="Famous Dumplings" />
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Our Famous Dumplings 🥟</h3>
-                        <p class="text-gray-600">Perfectly steamed, tender dumplings packed with mouth-watering fillings.</p>
-                    </div>
-                    <div class="text-center">
-                        <Image src={chowmin} class="w-full h-48 object-cover rounded-lg mb-4" alt="Classic Chowmein" />
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Classic Chowmein 🍜</h3>
-                        <p class="text-gray-600">Stir-fried perfection with noodles, veggies, and irresistible sauces.</p>
-                    </div>
-                    <div class="text-center">
-                        <Image src={pasta} class="w-full h-48 object-cover rounded-lg mb-4" alt="Vegetarian Options" />
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Vegetarian Options 🥬</h3>
-                        <p class="text-gray-600">Delicious, plant-forward dishes that even meat lovers can’t resist.</p>
-                    </div>
-                </div>
-                <div class="text-center mt-8">
-                    <a href="/menu" class="bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition duration-300">View Full Menu</a>
-                </div>
-            </div>
-
-            <!-- Ambience Section -->
-            <div class="mt-16">
-                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Our Ambience – Designed for Comfort & Joy</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div id="viewer" class="w-full h-64  rounded-lg">
-                        <!-- <Image src={placeholder2} class="w-full h-64 object-cover rounded-lg" alt="Vanchu Hut Ambience" /> -->
-                    </div>
-                    <div>
-                        <p class="text-gray-700">Vanchu Hut isn’t just about food; it’s about creating memories. Our warm and inviting atmosphere is perfect for sharing good times with your family and friends. Whether it’s weekend brunch, a special celebration, or just a casual dinner, enjoy every moment with us.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Customer Reviews Section -->
-            <div class="mt-16">
-                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">What Our Customers Are Saying</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:px-20">
-                    <div class="text-center">
-                        <!-- <Image src={placeholder3} class="w-full h-48 object-cover rounded-lg mb-4" alt="Customer Review" /> -->
-                        <p class="text-gray-700 italic">"They offer very tasty Chinese food with good quantity. Special mention for their crispy chilli potato and Veg Noodles!" – Dev Varma ⭐⭐⭐⭐</p>
-                    </div>
-                    <div class="text-center">
-                        <!-- <Image src={placeholder3} class="w-full h-48 object-cover rounded-lg mb-4" alt="Customer Review" /> -->
-                        <p class="text-gray-700 italic">"Fantastic taste! Paneer chowmein, spring roll, fried rice – every dish was delicious. The perfect place to dine with family." – Saurabh Bhatia ⭐⭐⭐⭐</p>
-                    </div>
-                    <div class="text-center">
-                        <!-- <Image src={placeholder3} class="w-full h-48 object-cover rounded-lg mb-4" alt="Customer Review" /> -->
-                        <p class="text-gray-700 italic">"Best restaurant in Sector-12 for family and friends. I’ve been here over 100 times!" – Siddarth Nagpal ⭐⭐⭐⭐⭐</p>
-                    </div>
-                </div>
-                <div class="text-center mt-8">
-                    <a href="https://www.google.com/maps/place/Vanchu+Hut+Authentic+Chinese+Restaurant/@28.6478815,77.4104177,612m/data=!3m1!1e3!4m8!3m7!1s0x390cf12d99d3f4e3:0x3d59fd0812ed954f!8m2!3d28.6478815!4d77.4104177!9m1!1b1!16s%2Fg%2F11fd7lq_hs?entry=ttu&g_ep=EgoyMDI1MDIxOS4xIKXMDSoJLDEwMjExNDUzSAFQAw%3D%3D" class="bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition duration-300">Read More Reviews</a>
-                </div>
-            </div>
-
-            <!-- Visit Us Section -->
-            <div class="mt-16 -mx-4">
-                <FindUssection/>
-            </div>
-
-            <!-- FAQ Section -->
-            <div class="mt-16">
-                <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Frequently Asked Questions</h2>
-                <div class="space-y-4">
-                    <div>
-                        <h3 class="text-xl font-semibold text-gray-800">Q. Do you deliver outside Pratap Vihar?</h3>
-                        <p class="text-gray-700">Absolutely! Send us your location details, and we’ll confirm if we can deliver to your area.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-gray-800">Q. Are there vegetarian options available?</h3>
-                        <p class="text-gray-700">Yes! We pride ourselves on serving a variety of vegetarian dishes like Veg Momos, Paneer Chowmein, and much more.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-gray-800">Q. Are there special discounts for regular customers?</h3>
-                        <p class="text-gray-700">Yes, we offer exclusive promotions and discounts for our loyal diners! Follow us on social media or join our mailing list to stay updated.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-gray-800">Q. Can I book a table in advance?</h3>
-                        <p class="text-gray-700">Definitely! Use our Reserve a Table option to secure your spot and enjoy a hassle-free dining experience.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Call to Action Section -->
-            <div class="mt-16 text-center">
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">Visit Us Today or Order Online!</h2>
-                <p class="text-gray-700 mb-8">Whether you want a quick takeout, a delivery to your home, or a relaxed meal at our cosy restaurant, Vanchu Hut is here to serve you.</p>
-                <a href="/menu" class="bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition duration-300">View Menu & Order Online</a>
-            </div>
-        </div>
-    </section>
-</PhotosphereLayout>
-
-<script type="importmap">
-    
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three/build/three.module.js",
-            "@photo-sphere-viewer/core": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core/index.module.js"
-        }
-    }
-</script>
-
-<script type="module">
-    import { Viewer } from '@photo-sphere-viewer/core';
-
-    const viewer = new Viewer({
-  "container": "viewer",
-  "panorama": "/photosphere/vanchuhutphotosphere.jpg",
-  "moveInertia": true,
-  "sphereCorrection": {
-    "pan": "-63deg"
-  },
-  "navbar":false
-});
-</script>
+<Layout title="Chinese Food in Pratap Vihar: Dine In, Takeaway, Delivery | Vanchu Hut" description="Chinese food in Pratap Vihar, Ghaziabad from Vanchu Hut. Eat in, pick up, or send your location on WhatsApp to check delivery to your area.">
+  <PageHead title="Chinese food in Pratap Vihar"><p>Eat with us in Block H, pick up on your way home, or ask us to deliver.</p></PageHead>
+  <section class="wrap ways">
+    <div><h2 class="display d3">Eat in</h2><p>Family tables, paper lanterns and food that comes out hot.</p><a class="link" href="/reservation/">Book a table</a></div>
+    <div><h2 class="display d3">Pick up</h2><p>Send your order ahead on WhatsApp and we’ll tell you when it’s ready.</p><a class="link" href="/menu/">Start an order</a></div>
+    <div><h2 class="display d3">Delivery</h2><p>Not sure if we reach you? Send us your location and we’ll check.</p><a class="link" href={waLink('Hi Vanchu Hut, do you deliver to my area? My location is: ')}>Ask on WhatsApp</a></div>
+  </section>
+  <PriceBoard />
+  <RoomTour />
+  <section class="wrap faq">
+    <h2 class="display d2">Good to know</h2>
+    <div>{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+</Layout>
+<style>
+  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: var(--section); }
+  .ways p { margin: 0.7rem 0 1rem; }
+  .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem 5rem; padding-top: var(--section); }
+  details { border-top: 2px solid var(--ink); }
+  summary { padding: 1.1rem 0; font-weight: 800; font-size: 1.3rem; cursor: pointer; }
+  details p { padding-bottom: 1.3rem; max-width: 36em; }
+  @media (max-width: 56rem) { .faq { grid-template-columns: 1fr; } }
+</style>

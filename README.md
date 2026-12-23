@@ -1,54 +1,28 @@
-# Astro Starter Kit: Basics
+# Vanchu Hut website
+
+Static Astro site for https://vanchuhut.in. Needs Node 22.12 or newer.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-checks, then builds to dist/
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+| To change | Edit |
+|---|---|
+| Dishes and prices | `src/lib/menu.ts` (menu page, home price board, chat helper and structured data all follow) |
+| Phone, hours, address, social links | `src/lib/site.ts` |
+| Closed days | `src/lib/time.ts` |
+| Dish photos | drop files in `src/assets/generated/`, see `IMAGE-PROMPTS.md` |
+| Chat helper answers and meal suggestions | `src/scripts/chat.ts` |
+| Colours, type and spacing | `src/styles/global.css` |
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**New blog post:** copy any file in `src/content/blog/`. The filename becomes the address
+(`my-post.md` is `/blogs/my-post/`). It appears on the blog and home pages by itself.
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+**Kitchen videos:** the clips on the home page are in `src/assets/clips/`. Raw footage stays in `Assets/`, which git ignores.
 
-## 🚀 Project Structure
+## Going live on Cloudflare
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Connect the GitHub repository in Cloudflare under Workers & Pages. Build command `npm run build`,
+deploy command `npx wrangler deploy`. Settings are in `wrangler.jsonc`, cache rules in `public/_headers`.

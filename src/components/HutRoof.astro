@@ -1,0 +1,29 @@
+---
+/** The logo's roof, redrawn as a building-sized shape that caps a section. */
+const W = 1440, ribs = 13, top = 46, eave = 214;
+const xt = (t: number) => 300 + t * 840;
+const xb = (t: number) => 40 + t * 1360;
+const rib = Array.from({ length: ribs }, (_, i) => i / (ribs - 1));
+const curve = (t: number) => `${xt(t)},${top} Q${xt(t) + (xb(t) - xt(t)) * 0.36},${top + 104} ${xb(t)},${eave - Math.abs(t - 0.5) ** 4 * 260}`;
+const eaveY = (t: number) => eave - Math.abs(t - 0.5) ** 4 * 260;
+---
+<svg class="roof" viewBox={`0 0 ${W} 262`} aria-hidden="true">
+  {rib.slice(0, -1).map((t, i) => {
+    const n = rib[i + 1];
+    const [a, b] = [xb(t), xb(n)];
+    return (
+      <path fill="#fead12" d={`M${curve(t)} Q${(a + b) / 2},${Math.max(eaveY(t), eaveY(n)) + 46} ${b},${eaveY(n)} Q${xt(n) + (xb(n) - xt(n)) * 0.36},${top + 104} ${xt(n)},${top}Z`} />
+    );
+  })}
+  {rib.slice(0, -1).map((t, i) => {
+    const n = rib[i + 1];
+    return <path fill="#ff5a0a" d={`M${xt(t)},${top} L${xt(n)},${top} L${xt(n) + (xb(n) - xt(n)) * 0.05},${top + 24} Q${(xt(t) + xt(n)) / 2},${top + 50} ${xt(t) + (xb(t) - xt(t)) * 0.05},${top + 24}Z`} />;
+  })}
+  <g fill="none" stroke="#a01318" stroke-width="26" stroke-linecap="round">
+    {rib.map((t) => <path d={`M${curve(t)}`} />)}
+    <path stroke-width="34" d={`M286,${top - 4} H1154`} />
+    <path stroke-width="24" d="M286,40 q-26,-2 -22,-24 M1154,40 q26,-2 22,-24" />
+    <path stroke-width="24" d={`M40,${eaveY(0)} q-24,4 -22,-22 M1400,${eaveY(1)} q24,4 22,-22`} />
+  </g>
+</svg>
+<style>.roof { width: 100%; height: auto; overflow: visible; }</style>

@@ -1,0 +1,22 @@
+---
+/** The striped canopy: hangs under the header like the one over the shop door. */
+interface Props { unroll?: boolean }
+const { unroll = false } = Astro.props;
+---
+<div class:list={['awning', { unroll }]} aria-hidden="true"><i></i></div>
+<style>
+  .awning { height: var(--awning-h); filter: drop-shadow(0 6px 5px rgb(44 4 7 / 0.28)); pointer-events: none; }
+  i {
+    --r: calc(var(--stripe) / 2);
+    display: block; height: 100%;
+    background: repeating-linear-gradient(90deg, var(--red) 0 var(--stripe), var(--white) 0 calc(var(--stripe) * 2));
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--r) + 0.5px) no-repeat,
+      radial-gradient(circle at 50% 0, #000 calc(var(--r) - 0.75px), #0000 var(--r)) 0 100% / var(--stripe) var(--r) repeat-x;
+    transform-origin: top;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .unroll i { animation: unroll 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  }
+  @keyframes unroll { from { transform: scaleY(0.12); } }
+</style>

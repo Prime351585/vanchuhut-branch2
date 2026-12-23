@@ -1,159 +1,68 @@
 ---
-// src/pages/about.astro
-import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import Image1 from '../assets/about/noodles.svg';
-import Image2 from '../assets/about/celebration.svg';
-import Image3 from '../assets/about/quality.svg';
-import heroImg from '../assets/LandingImage.jpg';
-import logoImg from "../../public/logo.png";
-interface StorySection {
-  year: string;
-  title: string;
-  description: string;
-  img:any,
-  alt:string
-}
-
-const ourStory: StorySection[] = [
-  {
-    year: "",
-    title: "",
-    img:Image1,
-    alt:"Image of a noodle bowl",
-    description: "At Vanchu Hut, we bring you the bold and unique flavors of Chinese cuisine, from savory dumplings and sizzling stir-fried noodles to popular dishes like fried rice and crispy spring rolls. We’re proud to be known for our authentic Chinese dishes, prepared with recipes that pay homage to traditional flavors"
-  },
-  {
-    year: "",
-    title: "",
-    img:Image2,
-    alt:"Image of a Party Popper",
-    description: "Our restaurant is family-friendly, with a comfortable atmosphere ideal for gatherings, small celebrations, or simply enjoying a cozy meal with friends. We’re all about creating a welcoming vibe for everyone who steps through our doors."
-  },
-  {
-    year: "",
-    title: "",
-    img:Image3,
-    alt:"Image of a Quality Badge",
-    description: "Whether you’re a regular or trying us out for the first time, Vanchu Hut is dedicated to quality, from ingredients to service. We aim to be your top choice for Chinese food near Pratap Vihar and beyond."
-  }
-];
-
-const values = [
-  {
-    title: "Authenticity You Can Taste",
-    description: "Every dish is crafted with traditional recipes and techniques passed down through generations.",
-    icon: "🥘"
-  },
-  {
-    title: "Top-Rated & Trusted",
-    description: "We source the finest local and imported ingredients to ensure the highest quality in every meal.",
-    icon: "🌿"
-  },
-  {
-    title: "Family Values",
-    description: "We treat every guest as family, creating a warm and welcoming atmosphere for all.",
-    icon: "👨‍👩‍👧‍👦"
-  }
-];
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import RoomTour from '../components/RoomTour.astro';
+import Reviews from '../components/Reviews.astro';
+import front from '../assets/blogImages/blog1.webp';
+import crew from '../assets/real/crew.webp';
+import momos from '../assets/plates/momos.webp';
+import chowmein from '../assets/plates/chowmein.webp';
 ---
-
-<Layout title="About Us | Vanchu Hut" description="Craving affordable Chinese food in Pratap Vihar? Discover popular Chinese dishes and delicious vegetarian options at Vanchu Hut.">
-  <h1 class="hidden">Vanchu Hut - Affordable Chinese Food in Pratap Vihar, Ghaziabad</h1>
-    <section class="py-12 bg-white-100 font-agdasima">
-      <Image format="avif" src={heroImg} class="scale-100 w-screen h-[140px] transform -translate-y-[101px] md:-translate-y-[60px]  object-cover" alt="Decorative header - Vanchu Hut Chinese cuisine ambiance"/>
-  <!-- Hero Section -->
-        
-        <!-- Welcome Section -->
-  <section class=" bg-white">
-    <div class="container mx-auto px-4 max-w-7xl">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6">
-          <h2 class="text-3xl md:text-4xl font-bold text-primary">
-            Discover Affordable Chinese Food at Vanchu Hut in Pratap Vihar
-          </h2>
-          <p class="text-gray-600 leading-relaxed">
-            Welcome to Vanchu Hut, your go-to destination for delicious and affordable Chinese food in Pratap Vihar. Nestled in the heart of Ghaziabad, we pride ourselves on serving a variety of popular Chinese dishes that cater to every palate. Whether you’re craving classic favorites or innovative twists on traditional recipes, our menu is designed to delight both meat lovers and vegetarians alike.          </p>
-          <p class="text-gray-600 leading-relaxed">
-            At Vanchu Hut, we understand the importance of quality and flavor. Our chefs use the freshest ingredients to create mouth-watering dishes that reflect the authentic tastes of Chinese cuisine. From savory stir-fries to delectable dim sum, we’ve got something for everyone, including a wide selection of vegetarian Chinese food that has made us a favorite in Ghaziabad.          </p>
-        </div>
-        <div class="relative h-[400px] rounded-lg overflow-hidden shadow-xl">
-          <Image 
-          format="avif"
-            src={logoImg} 
-            alt="About Us, and our values in the resturant in Pratap Vihar Ghaziabad" 
-            class="w-full h-full object-cover"
-          />
-        </div>
+<Layout title="About Vanchu Hut | Family Chinese Restaurant in Pratap Vihar" description="Vanchu Hut is a family-friendly Indo-Chinese restaurant in Block H, Pratap Vihar, Ghaziabad, with a big vegetarian menu and prices that suit everyone.">
+  <PageHead title="A small hut with a big menu"><p>We cook the Chinese food Ghaziabad grew up on: chowmein, momos, Manchurian and chilli potato, at prices that let everyone order their own plate.</p></PageHead>
+  <section class="wrap story">
+    <Image src={front} alt="Vanchu Hut shopfront at dusk with its lit sign and red striped awning" widths={[420, 720, 1023]} sizes="(max-width: 60rem) 92vw, 42vw" />
+    <div>
+      <h2 class="display d2">Under the striped awning</h2>
+      <p>You’ll find us at the Santosh Medical intersection in Block H, Pratap Vihar. There’s a lit sign, a striped awning, and usually a few people outside deciding between momos and chilli potato. (Order both.)</p>
+      <p>Inside there are paper lanterns, comfortable chairs and room for the whole family. People come for a quick plate after work, and for birthdays.</p>
+    </div>
+  </section>
+  <section class="cares">
+    <div class="wrap">
+      <Image class="p1" src={momos} alt="Steamed momos with red chutney" widths={[320, 640, 1000]} sizes="(max-width: 60rem) 70vw, 34vw" />
+      <Image class="p2" src={chowmein} alt="A full plate of veg chowmein" widths={[320, 640]} sizes="(max-width: 60rem) 60vw, 30vw" />
+      <div class="txt">
+        <h2 class="display d2">What we care about</h2>
+        <dl>
+          <dt>Vegetarians eat properly here</dt><dd>More than half the menu is vegetarian, from paneer momos to chilli mushroom.</dd>
+          <dt>Half plates</dt><dd>Many dishes come in half and full, so you can try more things without over-ordering.</dd>
+          <dt>Prices you can see</dt><dd>Every price is on <a class="link" href="/menu/">the menu</a>. Nothing costs more than ₹380.</dd>
+        </dl>
       </div>
     </div>
   </section>
-
-  <!-- Timeline Section -->
-  <section class="py-16 bg-gray-50 ">
-    <div class="container mx-auto px-4 max-w-7xl">
-      <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-12">
-        WHY CHOOSE US
-      </h2>
-      <div class="space-y-12">
-        {ourStory.map((story, index) => (
-          <div class={`flex flex-col md:flex-row ${index % 2 === 1 ? 'md:flex-row-reverse' : ''} gap-8 items-center`}>
-            <div class="w-full md:w-1/3 text-center">
-              <div class="text-4xl font-bold text-secondary mb-2">{story.year}</div>
-              <h3 class="text-xl font-semibold text-primary">{story.title}</h3>
-              <div class="flex items-center justify-center">
-              <Image format="avif" src={story.img} alt={story.alt} class="w-20 h-20" />
-              </div>
-            </div>
-            <div class="w-full md:w-2/3 bg-white p-6 rounded-lg shadow-md">
-              <p class="text-gray-600">{story.description}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+  <section class="wrap story crew">
+    <div>
+      <h2 class="display d2">Say hello to the kitchen</h2>
+      <p>Your chowmein starts with a hot wok, a high flame and these two. The sauces, spring onions and chopped vegetables sit within arm’s reach, so a plate comes together fast.</p>
+      <p><a class="link" href="/menu/">See what they cook</a></p>
     </div>
+    <Image src={crew} alt="Two of our cooks smiling behind the kitchen counter" widths={[360, 720]} sizes="(max-width: 56rem) 92vw, 40vw" />
   </section>
-
-  <!-- Values Section -->
-  <section class="py-16 bg-white">
-    <div class="container mx-auto px-4 max-w-7xl">
-      <h2 class="text-3xl md:text-4xl font-bold text-primary text-center mb-12">
-        Our Values
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {values.map((value) => (
-          <div class="text-center p-6 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-300">
-            <div class="text-4xl mb-4">{value.icon}</div>
-            <h3 class="text-xl font-semibold text-primary mb-3">{value.title}</h3>
-            <p class="text-gray-600">{value.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to Action -->
-  <section class="py-16 -mb-12 bg-primary text-white">
-    <div class="container mx-auto px-4 max-w-7xl text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">
-        Join Us for an Authentic Chinese Dining Experience
-      </h2>
-      <p class="text-xl mb-8 max-w-2xl mx-auto">
-        Come taste the difference that passion, tradition, and quality ingredients make.
-      </p>
-      <div class="flex flex-col md:flex-row gap-4 justify-center">
-        <a href="/menu" class="inline-block px-8 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-300">
-          View Our Menu
-        </a>
-        <a href="/reservation" class="inline-block px-8 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-secondary/90 transition-colors duration-300">
-          Make a Reservation
-        </a>
-      </div>
-    </div>
-  </section>
-
+  <RoomTour />
+  <Reviews />
 </Layout>
-
 <style>
-  /* Add any custom styles here */
+  .story { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; padding-block: var(--section); }
+  .story :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 0.6rem 0.6rem 3rem 3rem; }
+  .story p { margin-top: 1.2rem; font-size: 1.25rem; max-width: 34em; }
+  .crew :global(img) { aspect-ratio: 4 / 5; object-position: 50% 60%; }
+  .cares { background: var(--red); color: var(--white); overflow: clip; padding: var(--section) 0; }
+  .cares .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+  .txt { grid-column: 2; }
+  .cares :global(img) { filter: drop-shadow(0 1rem 1rem rgb(44 4 7 / 0.45)); position: absolute; }
+  .cares :global(.p1) { width: 38vw; max-width: 40rem; left: -6vw; top: -4%; }
+  .cares :global(.p2) { width: 31vw; max-width: 33rem; left: 8vw; bottom: -14%; }
+  dl { margin-top: 2rem; }
+  dt { font-weight: 800; font-size: 1.45rem; padding-top: 1.1rem; border-top: 2px solid rgb(255 255 255 / 0.35); }
+  dd { margin: 0.3rem 0 1.2rem; max-width: 32em; font-size: 1.2rem; }
+  @media (max-width: 56rem) {
+    .story, .cares .wrap { grid-template-columns: 1fr; }
+    .txt { grid-column: 1; }
+    .cares .wrap { padding-top: 62vw; }
+    .cares :global(.p1) { width: 68vw; left: -12vw; top: -10vw; }
+    .cares :global(.p2) { width: 58vw; left: auto; right: -8vw; bottom: auto; top: -2vw; }
+  }
 </style>

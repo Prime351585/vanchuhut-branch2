@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import noodles from '../../assets/clips/noodles.mp4?url';
+import flame from '../../assets/clips/flame.mp4?url';
+import chowmein from '../../assets/clips/chowmein.mp4?url';
+import macaroni from '../../assets/clips/macaroni.mp4?url';
+import noodlesP from '../../assets/real/clip-noodles.webp';
+import flameP from '../../assets/real/clip-flame.webp';
+import chowmeinP from '../../assets/real/clip-chowmein.webp';
+import macaroniP from '../../assets/real/clip-macaroni.webp';
+const clips = [
+  { src: noodles, poster: noodlesP, alt: 'A heap of freshly boiled noodles', cap: 'Boil the noodles' },
+  { src: flame, poster: flameP, alt: 'A cook turning a wok as the flames rise behind it', cap: 'Turn the flame up' },
+  { src: chowmein, poster: chowmeinP, alt: 'A finished plate of chowmein', cap: 'Plate the chowmein' },
+  { src: macaroni, poster: macaroniP, alt: 'A spoon lifting macaroni from a full plate', cap: 'Try the macaroni too' },
+];
+---
+<section class="kitchen" data-clips>
+  <div class="wrap top">
+    <h2 class="display d2">Filmed in our kitchen</h2>
+    <button class="link" type="button" data-pause hidden></button>
+  </div>
+  <ul role="list" tabindex="0" aria-label="Clips from the kitchen">
+    {clips.map((c) => (
+      <li>
+        <div class="frame">
+          <Image src={c.poster} alt={c.alt} widths={[270, 540]} sizes="(max-width: 50rem) 62vw, 22vw" />
+          <video data-src={c.src} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
+        <p>{c.cap}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .kitchen { padding: var(--section) 0; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .top button { border: 0; background: none; padding: 0.6rem 0; }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 2rem); padding-inline: var(--gutter); max-width: 100rem; margin-inline: auto; }
+  .frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.6rem 0.6rem 3rem 3rem; background: var(--ink); }
+  .frame :global(img), video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { opacity: 0; transition: opacity 0.4s; }
+  video.on { opacity: 1; }
+  li p { margin-top: 0.9rem; font-size: 1.3rem; font-weight: 800; }
+  @media (max-width: 50rem) {
+    ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    li { flex: 0 0 62%; max-width: 19rem; scroll-snap-align: start; }
+  }
+</style>
+<script>
+  import '../../scripts/clips';
+</script>

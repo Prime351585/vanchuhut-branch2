@@ -1,0 +1,107 @@
+:root {
+  --yellow: #fead12;
+  --yellow-soft: #ffe7b0;
+  --red: #d70101;
+  --brick: #a01318;
+  --ink: #2c0407;
+  --ink-2: #6b2a2c;
+  --white: #fff;
+  --leaf: #137a3a;
+  --egg: #7a4a12;
+
+  --gutter: clamp(1.15rem, 5vw, 5.5rem);
+  --section: clamp(4.5rem, 10vw, 9.5rem);
+  --header-h: 4.25rem;
+  --awning-h: 2.5rem;
+  --stripe: 2.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --d1: clamp(2.45rem, 1.1rem + 5.4vw, 6.6rem);
+  --d2: clamp(2rem, 1.1rem + 3.6vw, 4.75rem);
+  --d3: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
+  --body: clamp(1.09rem, 1.02rem + 0.3vw, 1.27rem);
+}
+@media (min-width: 60rem) {
+  :root { --header-h: 5rem; --awning-h: 2.75rem; --stripe: 3.25rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--awning-h) + 1rem); }
+body {
+  font-family: var(--font-text);
+  font-size: var(--body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--red); color: var(--white); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; }
+.d1 { font-size: var(--d1); }
+.d2 { font-size: var(--d2); }
+.d3 { font-size: var(--d3); line-height: 1.15; letter-spacing: -0.01em; }
+.rs { font-family: var(--font-text); font-weight: 800; font-size: 1.08em; letter-spacing: 0; }
+.price { font-stretch: 78%; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wrap { padding-inline: var(--gutter); max-width: 100rem; margin-inline: auto; }
+.lede { font-size: clamp(1.2rem, 1.08rem + 0.6vw, 1.55rem); line-height: 1.42; max-width: 36em; }
+
+.btn {
+  --bg: var(--red); --fg: var(--white);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;
+  min-height: 3.25rem; padding: 0.6rem 1.5rem;
+  background: var(--bg); color: var(--fg);
+  border: 0; border-radius: 0.6rem 0.6rem 1.6rem 1.6rem;
+  font-weight: 700; font-size: 1.1rem; line-height: 1.1; text-decoration: none; text-align: center;
+  transition: border-radius 0.35s var(--ease), background-color 0.2s, transform 0.2s var(--ease);
+}
+.btn:hover { border-radius: 1.6rem 1.6rem 0.6rem 0.6rem; }
+.btn:active { transform: translateY(2px); }
+.btn--ink { --bg: var(--ink); }
+.btn--white { --bg: var(--white); --fg: var(--ink); }
+.btn--yellow { --bg: var(--yellow); --fg: var(--ink); }
+.btn--line { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 2px currentColor; }
+
+.link { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.link:hover { text-decoration-thickness: 4px; }
+
+/* Veg / non-veg marks, as printed on Indian menus */
+.mark { --c: var(--leaf); display: inline-grid; place-items: center; flex: none; width: 1.05rem; height: 1.05rem; border: 2px solid var(--c); border-radius: 2px; background: var(--white); }
+.mark::after { content: ''; width: 0.46rem; height: 0.46rem; border-radius: 50%; background: var(--c); }
+.mark[data-diet='chicken'], .mark[data-diet='egg'] { --c: #8c2d12; }
+.mark[data-diet='chicken']::after, .mark[data-diet='egg']::after { border-radius: 0; clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+
+.field { display: grid; gap: 0.4rem; }
+.field > label, .field > span { font-weight: 700; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 3.25rem; padding: 0.7rem 0.9rem;
+  background: var(--white); border: 2px solid var(--ink); border-radius: 0.6rem;
+}
+.field textarea { min-height: 7rem; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.field .error { color: #a30000; font-weight: 600; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Reveals only ever apply when the inline script has confirmed motion is welcome */
+.anim [data-reveal] { opacity: 0; transform: translateY(28px); }
+.anim [data-reveal].in { opacity: 1; transform: none; transition: opacity 0.7s var(--ease), transform 0.8s var(--ease); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

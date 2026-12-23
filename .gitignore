@@ -1,1 +1,6 @@
 node_modules
+.astro/.prerender/
+.astro/fonts/
+# Raw phone footage and the Telegram export: large and private, so never committed
+/Assets/
+.wrangler/

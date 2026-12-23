@@ -1,0 +1,16 @@
+---
+interface Props { title: string; tone?: 'yellow' | 'red' }
+const { title, tone = 'yellow' } = Astro.props;
+---
+<div class:list={['head', tone]}>
+  <div class="wrap">
+    <h1 class="display d1">{title}</h1>
+    <div class="lede"><slot /></div>
+  </div>
+</div>
+<style>
+  .head { padding: calc(var(--awning-h) + clamp(2.5rem, 6vw, 5.5rem)) 0 clamp(2.5rem, 5vw, 5rem); background: var(--yellow); }
+  .red { background: var(--red); color: var(--white); }
+  h1 { max-width: 14em; font-size: clamp(2.3rem, 1rem + 4.8vw, 5.8rem); }
+  .lede { margin-top: 1.4rem; }
+</style>

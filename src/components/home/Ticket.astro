@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { dishById, rupee } from '../../lib/menu';
+import wokPhoto from '../../assets/real/clip-wok.webp';
+import wok from '../../assets/clips/wok.mp4?url';
+const bill = [
+  { d: dishById(15), half: true, q: 2 },
+  { d: dishById(1), half: true, q: 1 },
+  { d: dishById(26), half: false, q: 1 },
+];
+const line = (b: (typeof bill)[number]) => (b.half ? b.d.half! : b.d.full) * b.q;
+const total = bill.reduce((n, b) => n + line(b), 0);
+---
+<section class="order" data-clips>
+  <Image class="fire" src={wokPhoto} alt="Our cook tossing a wok over a high flame" widths={[640, 960, 1280]} sizes="100vw" />
+  <video class="fire" data-src={wok} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <button class="pause" type="button" data-pause hidden></button>
+  <div class="wrap grid">
+    <div class="say">
+      <h2 class="display d2">Dinner for two, <span class="rs">₹</span>{total}</h2>
+      <p class="lede">Tick what you want on the menu and send it to us on WhatsApp. We’ll confirm your order and tell you when it’ll be ready.</p>
+      <a class="btn btn--yellow" href="/menu/">Start an order</a>
+    </div>
+    <div class="slot">
+      <div class="bill">
+        <p class="display">Vanchu Hut</p>
+        <p>Table for two</p>
+        <table>
+          <tbody>
+            {bill.map((b) => (
+              <tr><td>{b.q} × {b.d.name.replace(' (steam/fried)', '')}{b.half ? ', half' : ', full'}</td><td class="price">{rupee(line(b))}</td></tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td class="price">{rupee(total)}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .order { position: relative; isolation: isolate; color: var(--white); background: var(--ink); overflow: clip; }
+  .order :global(.fire) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  video { opacity: 0; transition: opacity 0.4s; }
+  video.on { opacity: 1; }
+  .pause { position: absolute; right: calc(var(--gutter) + 4.25rem); bottom: 1.25rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--white); border-radius: 0.5rem; background: rgb(30 3 5 / 0.7); color: var(--white); font-weight: 700; }
+  .order::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(30 3 5 / 0.93) 20%, rgb(30 3 5 / 0.35)); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; min-height: 46rem; padding-block: 5rem; }
+  .say { display: grid; gap: 1.5rem; justify-items: start; }
+  .lede { max-width: 27em; }
+  .slot { justify-self: center; width: min(100%, 23rem); padding-top: 0.6rem; border-top: 0.7rem solid #0d0203; border-radius: 0.5rem; overflow: hidden; }
+  .bill {
+    background: var(--white); color: var(--ink); padding: 1.8rem 1.5rem 3rem; font-stretch: 88%;
+    --z: 0.7rem;
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--z)) no-repeat, conic-gradient(from 135deg at top, #000 90deg, #0000 0) 0 100% / calc(var(--z) * 2) var(--z) repeat-x;
+  }
+  .bill .display { font-size: 1.7rem; color: var(--red); }
+  table { width: 100%; border-collapse: collapse; margin-top: 1.4rem; }
+  td, th { padding: 0.6rem 0; text-align: left; vertical-align: top; border-top: 2px dashed rgb(44 4 7 / 0.25); }
+  td:last-child { text-align: right; }
+  tfoot :is(th, td) { font-size: 1.7rem; line-height: 1.1; padding-top: 1rem; border-top: 3px solid var(--ink); }
+  @media (max-width: 56rem) {
+    .grid { grid-template-columns: 1fr; min-height: 0; }
+    .slot { justify-self: start; }
+    .order::before { background: linear-gradient(rgb(30 3 5 / 0.92) 45%, rgb(30 3 5 / 0.5)); }
+  }
+</style>
+<script>
+  import '../../scripts/clips';
+</script>

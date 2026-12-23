@@ -1,64 +1,56 @@
 ---
-import Button from '../components/Button.astro';
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import heroImg from '../assets/LandingImage.jpg';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../lib/site';
 ---
-
-<Layout title="Contact Us | Vanchu Hut - Family Chinese Restaurant in Pratap Vihar, Ghaziabad" description="Get in touch with Vanchu Hut! Visit us in Pratap Vihar, Ghaziabad, or reach out via phone or email for inquiries about our Chinese cuisine, reservations, and more.">
-    <section class="py-12 bg-white-100 font-agdasima">
-      <Image format="avif" src={heroImg} class="scale-100 w-screen h-[140px] transform -translate-y-[101px] md:-translate-y-[60px]  object-cover" alt="Decorative header - Vanchu Hut Chinese cuisine ambiance"/>
-        <!-- <div class="absolute inset-0 bg-black opacity-80 w-screen h-[140px]"></div> -->
-  <main class="container mx-auto px-4 py-8 lg:pr-20 lg:pl-20">
-    <h1 class="text-4xl font-bold mb-6">Contact Us at Vanchu Hut</h1>
-    <div class="grid md:grid-cols-2 gap-8">
-      <div>
-        <h2 class="text-2xl font-semibold mb-4">Get in Touch</h2>
-        <form class="space-y-4">
-          <div>
-            <label for="name" class="block mb-1">Name</label>
-            <input type="text" id="name" name="name" class="w-full p-2 border rounded" required>
-          </div>
-          <div>
-            <label for="email" class="block mb-1">Email</label>
-            <input type="email" id="email" name="email" class="w-full p-2 border rounded" required>
-          </div>
-          <div>
-            <label for="message" class="block mb-1">Message</label>
-            <textarea id="message" name="message" rows="4" class="w-full p-2 border rounded" required></textarea>
-          </div>
-          <Button text="Send Message" onClick={"mailto:vanchuhut@gmail.com"} >Send Message</Button>
-        </form>
-      </div>
-      <div>
-        <h2 class="text-2xl font-semibold mb-4">Our Address</h2>
-        <p class="mb-2"> Santosh Medical Intersection Block H</p>
-        <p class="mb-2">Pratap Vihar Ghaziabad Uttar Pradesh 201009</p>
-        <p class="mb-2">Phone:<a href="tel:+919971135534"> +919971135534 </a></p>
-        <p class="mb-2">Email: <a href="mailto:vanchuhut@gmail.com"> vanchuhut@gmail.com</a> </p>
-        <div class="mt-4">
-          <h3 class="text-xl font-semibold mb-2">Opens</h3>
-          <p>Monday - Sunday: 12:00 PM - 10:00 PM</p>
-          <p>2nd and 4th Tuesday: Closed</p>
-        </div>
-        <div class="mt-4">
-          <h3 class="text-xl font-semibold mb-2">Follow Us on Social Media</h3>
-          <p class="py-2"> Stay updated with our latest offers and events by following us on social media:</p>
-          <div class="hidden md:flex space-x-6">
-            <a href="#" aria-label="Twitter" class="hover:text-secondary transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-            </a>
-            <a href="#" aria-label="Facebook" class="hover:text-secondary transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-            </a>
-            <a href="#" aria-label="Instagram" class="hover:text-secondary transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            </a>
-          </div>
-        </div>
-      </div>
+<Layout title="Contact and Directions | Vanchu Hut, Pratap Vihar" description="Find Vanchu Hut at Santosh Medical Intersection, Block H, Pratap Vihar, Ghaziabad 201009. Call +91 99711 35534. Open 12 PM to 10 PM.">
+  <PageHead title="Come find us">
+    <p>{site.street}, {site.city}, {site.region} {site.postalCode}</p>
+    <div class="acts"><a class="btn" href={site.directions}>Get directions</a><a class="btn btn--ink" href={`tel:${site.phone}`}>Call {site.phoneDisplay}</a></div>
+  </PageHead>
+  <iframe title="Map showing Vanchu Hut in Pratap Vihar, Ghaziabad" src={site.mapEmbed} referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <section class="wrap two">
+    <div class="facts">
+      <h2 class="display d3">Hours</h2>
+      <p>{site.hoursDisplay}<br />{site.closedNote}</p>
+      <p class="open" id="open" hidden></p>
+      <h2 class="display d3">Phone and email</h2>
+      <p><a class="link" href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br /><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2 class="display d3">Social</h2>
+      <p><a class="link" href={site.instagram}>Instagram</a><br /><a class="link" href={site.facebook}>Facebook</a></p>
     </div>
-    <div class="py-5">We look forward to welcoming you to Vanchu Hut for a memorable dining experience. Don’t hesitate to reach out with any questions or comments—we’re here to assist you</div>
-</main>
-<section/>
+    <form id="msg" novalidate>
+      <h2 class="display d2">Send us a message</h2>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required /><p class="error" hidden>Add your name.</p></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea><p class="error" hidden>Write a message first.</p></div>
+      <div class="acts"><button class="btn" type="submit" value="wa">Send on WhatsApp</button><button class="btn btn--line" type="submit" value="mail">Send by email</button></div>
+      <p>This opens WhatsApp or your email app with the message ready to send.</p>
+    </form>
+  </section>
 </Layout>
+<style>
+  .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  iframe { display: block; width: 100%; height: clamp(20rem, 48vw, 34rem); border: 0; background: var(--yellow-soft); }
+  .two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem clamp(3rem, 8vw, 9rem); padding-top: var(--section); }
+  .facts h2:not(:first-child) { margin-top: 2.2rem; }
+  .facts p { margin-top: 0.6rem; font-size: 1.2rem; line-height: 1.6; }
+  .open { font-weight: 800; }
+  form { display: grid; gap: 1.3rem; }
+  form .acts { margin: 0; }
+  @media (max-width: 56rem) { .two { grid-template-columns: 1fr; } }
+</style>
+<script>
+  import { site, waLink } from '../lib/site';
+  import { openLine } from '../lib/time';
+  const o = document.getElementById('open')!; o.textContent = openLine(); o.hidden = false;
+  const form = document.getElementById('msg') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let bad: HTMLElement | null = null;
+    form.querySelectorAll<HTMLInputElement>('[required]').forEach((f) => { const miss = !f.value.trim(); (f.nextElementSibling as HTMLElement).hidden = !miss; if (miss) bad ??= f; });
+    if (bad) return (bad as HTMLElement).focus();
+    const d = new FormData(form), text = `${d.get('message')}\n\n${d.get('name')}`;
+    if ((e.submitter as HTMLButtonElement)?.value === 'mail') location.href = `mailto:${site.email}?subject=${encodeURIComponent('Message from ' + d.get('name'))}&body=${encodeURIComponent(text)}`;
+    else window.open(waLink(text), '_blank', 'noopener');
+  });
+</script>

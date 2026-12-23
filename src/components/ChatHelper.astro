@@ -1,0 +1,44 @@
+---
+---
+<div class="chat">
+  <button class="open" type="button" aria-expanded="false" aria-controls="chat">
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 15h24a12 12 0 0 1-8 11.2V28h-8v-1.800A12 12 0 0 1 4 15Z" fill="currentColor" stroke-linejoin="round" /><path d="M11 10c-2-2 2-3 0-6M17 10c-2-2 2-3 0-6" /><path d="M22 11l6-8" /></svg>
+    <span class="vh">Ask the hut: help with ordering</span>
+  </button>
+  <section id="chat" class="panel" aria-label="Ask the hut" hidden>
+    <header><h2 class="display">Ask the hut</h2><button type="button" class="close" aria-label="Close chat">×</button></header>
+    <div class="log" role="log" aria-live="polite" tabindex="0"></div>
+    <form><label class="vh" for="chat-q">Your question</label><input id="chat-q" autocomplete="off" maxlength="120" placeholder="Try “paneer momos price”" /><button class="btn" type="submit">Ask</button></form>
+  </section>
+</div>
+<style is:global>
+  .chat .open { position: fixed; z-index: 41; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: 3.7rem; height: 3.7rem; display: grid; place-items: center; border: 3px solid var(--white); border-radius: 0.7rem 0.7rem 1.9rem 1.9rem; background: var(--ink); color: var(--yellow); box-shadow: 0 0.5rem 1.3rem rgb(44 4 7 / 0.35); transition: transform 0.3s var(--ease); }
+  .chat .open:hover { transform: translateY(-4px); }
+  .chat .panel { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(25rem, calc(100vw - 2rem)); height: min(38rem, calc(100dvh - 2rem)); display: flex; flex-direction: column; background: var(--white); color: var(--ink); border-radius: 0.8rem; overflow: hidden; box-shadow: 0 1rem 3rem rgb(44 4 7 / 0.45); }
+  .chat .panel header { display: flex; justify-content: space-between; align-items: center; background: var(--red); color: var(--white); padding: 0.4rem 0.4rem 0.4rem 1.1rem; }
+  .chat .panel h2 { font-size: 1.25rem; }
+  .chat .close { width: 3rem; height: 3rem; border: 0; background: none; font-size: 2rem; line-height: 1; }
+  .chat .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; font-size: 1.1rem; line-height: 1.38; }
+  .chat .log p { background: var(--yellow-soft); padding: 0.65rem 0.95rem; border-radius: 0.3rem 1rem 1rem 1rem; max-width: 92%; white-space: pre-line; }
+  .chat .log p.me { align-self: flex-end; background: var(--ink); color: var(--white); border-radius: 1rem 0.3rem 1rem 1rem; }
+  .chat .opts { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chat .opts > * { min-height: 2.75rem; display: inline-flex; align-items: center; padding: 0.35rem 0.95rem; border: 2px solid var(--red); border-radius: 0.5rem 0.5rem 1.2rem 1.2rem; background: var(--white); color: #b00000; font-weight: 700; text-decoration: none; }
+  .chat .opts > *:hover { background: var(--red); color: var(--white); }
+  .chat form { display: flex; gap: 0.5rem; padding: 0.7rem; border-top: 2px solid var(--ink); }
+  .chat form input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 0.9rem; border: 2px solid var(--ink); border-radius: 0.5rem; background: var(--white); }
+  .chat form .btn { min-height: 3rem; padding-inline: 1.1rem; }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('.chat')!;
+  const open = root.querySelector<HTMLButtonElement>('.open')!, panel = root.querySelector<HTMLElement>('.panel')!;
+  let started = false;
+  const toggle = async (on: boolean) => {
+    panel.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', String(on));
+    if (!on) return open.focus();
+    root.querySelector<HTMLButtonElement>('.close')!.focus();
+    if (!started) { started = true; (await import('../scripts/chat')).start(panel); }
+  };
+  open.addEventListener('click', () => toggle(true));
+  root.querySelector('.close')!.addEventListener('click', () => toggle(false));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+</script>
