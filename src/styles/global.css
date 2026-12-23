@@ -9,20 +9,22 @@
   --leaf: #137a3a;
   --egg: #7a4a12;
 
-  --gutter: clamp(1.15rem, 5vw, 5.5rem);
-  --section: clamp(4.5rem, 10vw, 9.5rem);
+  /* Side margin. On very wide screens it grows, so the header and every section share one edge */
+  --gutter: max(clamp(1.15rem, 5vw, 5.5rem), (100vw - 108rem) / 2);
+  --section: clamp(4.5rem, 10vw, 6.75rem);
   --header-h: 4.25rem;
   --awning-h: 2.5rem;
   --stripe: 2.5rem;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --d1: clamp(2.45rem, 1.1rem + 5.4vw, 6.6rem);
-  --d2: clamp(2rem, 1.1rem + 3.6vw, 4.75rem);
+  --d1: clamp(2.45rem, 1.1rem + 5.4vw, 5rem);
+  --d2: clamp(2rem, 1.1rem + 3.6vw, 3.7rem);
   --d3: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
   --body: clamp(1.09rem, 1.02rem + 0.3vw, 1.27rem);
 }
 @media (min-width: 60rem) {
-  :root { --header-h: 5rem; --awning-h: 2.75rem; --stripe: 3.25rem; }
+  /* Everything in rem runs a step smaller on desktop, so a laptop shows whole sections */
+  :root { font-size: 87.5%; --header-h: 5rem; --awning-h: 2.75rem; --stripe: 3.25rem; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -54,7 +56,7 @@ p { text-wrap: pretty; }
 .d3 { font-size: var(--d3); line-height: 1.15; letter-spacing: -0.01em; }
 .rs { font-family: var(--font-text); font-weight: 800; font-size: 1.08em; letter-spacing: 0; }
 .price { font-stretch: 78%; font-weight: 800; font-variant-numeric: tabular-nums; }
-.wrap { padding-inline: var(--gutter); max-width: 100rem; margin-inline: auto; }
+.wrap { padding-inline: var(--gutter); }
 .lede { font-size: clamp(1.2rem, 1.08rem + 0.6vw, 1.55rem); line-height: 1.42; max-width: 36em; }
 
 .btn {

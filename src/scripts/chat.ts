@@ -19,6 +19,8 @@ const SETS: Record<string, Record<'veg' | 'non', Pick[]>> = {
 
 export function start(panel: HTMLElement) {
   const log = panel.querySelector<HTMLElement>('.log')!, form = panel.querySelector('form')!, input = form.querySelector('input')!;
+  // On touch screens focusing the box would throw the keyboard over the buttons, so wait for a tap
+  const ready = () => (matchMedia('(pointer: coarse)').matches ? log : input).focus({ preventScroll: true });
   const put = (el: HTMLElement) => { log.append(el); log.scrollTop = log.scrollHeight; };
   const say = (text: string, me = false) => put(Object.assign(document.createElement('p'), { textContent: text, className: me ? 'me' : '' }));
   const ask = (opts: Opt[]) => {
@@ -26,7 +28,7 @@ export function start(panel: HTMLElement) {
     for (const [label, action] of opts) {
       if (typeof action === 'string') { box.append(Object.assign(document.createElement('a'), { href: action, textContent: label })); continue; }
       const b = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
-      b.onclick = () => { box.querySelectorAll('button').forEach((x) => x.remove()); if (!box.children.length) box.remove(); say(label, true); action(); input.focus({ preventScroll: true }); };
+      b.onclick = () => { box.querySelectorAll('button').forEach((x) => x.remove()); if (!box.children.length) box.remove(); say(label, true); action(); ready(); };
       box.append(b);
     }
     put(box);
@@ -104,5 +106,5 @@ export function start(panel: HTMLElement) {
 
   say(`Hello! ${openLine()} What can I help with?`);
   ask(home);
-  input.focus({ preventScroll: true });
+  ready();
 }

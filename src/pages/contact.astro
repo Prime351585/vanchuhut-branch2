@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../lib/site';
 ---
-<Layout title="Contact and Directions | Vanchu Hut, Pratap Vihar" description="Find Vanchu Hut at Santosh Medical Intersection, Block H, Pratap Vihar, Ghaziabad 201009. Call +91 99711 35534. Open 12 PM to 10 PM.">
+<Layout pageType="ContactPage" crumbs={[['Find us', '/contact/']]} title="Contact and Directions | Vanchu Hut, Pratap Vihar" description="Find Vanchu Hut at Santosh Medical Intersection, Block H, Pratap Vihar, Ghaziabad 201009. Call +91 99711 35534. Open 12 PM to 10 PM.">
   <PageHead title="Come find us">
     <p>{site.street}, {site.city}, {site.region} {site.postalCode}</p>
     <div class="acts"><a class="btn" href={site.directions}>Get directions</a><a class="btn btn--ink" href={`tel:${site.phone}`}>Call {site.phoneDisplay}</a></div>

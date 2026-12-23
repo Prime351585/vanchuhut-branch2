@@ -1,17 +1,44 @@
 ---
+/** Where we are: noodles pulled off a plate run past each part of the address and end at the hut. */
+import { Image } from 'astro:assets';
+import noodles from '../../assets/plates/chowmein.webp';
 import { site } from '../../lib/site';
+
+/* The route as [along, across] points, drawn left to right on wide screens and top to bottom on phones */
+type Point = [number, number];
+const wide: Point[] = [[100, 145], [340, 95], [600, 195], [860, 95], [1100, 145]];
+const tall: Point[] = [[65, 170], [170, 85], [275, 255], [380, 85], [495, 170]];
+const stops = ['Ghaziabad', 'Pratap Vihar', 'Santosh Medical Intersection'];
+
+const across = (pts: Point[], t: number) => {
+  const i = Math.max(0, pts.findIndex(([a], n) => n < pts.length - 1 && t <= pts[n + 1][0]));
+  const [a, p] = pts[i], [b, q] = pts[i + 1];
+  return p + ((q - p) * (1 - Math.cos((Math.PI * (t - a)) / (b - a)))) / 2;
+};
+/* Five strands that weave over each other instead of one thick pipe */
+const strands = (pts: Point[], down: boolean) =>
+  [0, 1, 2, 3, 4].map((n) => {
+    const from = pts[0][0], to = pts[pts.length - 1][0], d: string[] = [];
+    for (let t = from; t <= to; t += 5) {
+      const c = across(pts, t) + (n - 2) * 6.5 + Math.sin(t / 38 + n * 2.1) * 4;
+      d.push(down ? `${c.toFixed(1)} ${t}` : `${t} ${c.toFixed(1)}`);
+    }
+    return `M${d.join('L')}`;
+  });
 ---
 <section class="visit">
   <div class="wrap">
     <h2 class="display d2">Follow the noodle to Block&nbsp;H</h2>
     <div class="map">
-      <svg class="wide" viewBox="0 0 1200 330" fill="none" aria-hidden="true">
-        <path pathLength="1" d="M-140 90 C60 10 170 40 210 140 S330 300 400 210 330 60 440 60 560 250 660 250 700 90 610 100 640 300 820 270 900 80 1010 90 1080 160 1080 215" />
-      </svg>
-      <svg class="tall" viewBox="0 0 340 300" fill="none" aria-hidden="true">
-        <path pathLength="1" d="M-60 40 C60 -10 140 40 110 100 S20 160 60 190 190 150 190 90 270 30 300 90 200 200 200 240" />
-      </svg>
-      <span class="pin"><img src="/favicon.svg" alt="" width="600" height="416" loading="lazy" /></span>
+      <svg class="wide" viewBox="0 0 1200 290" fill="none" aria-hidden="true">{strands(wide, false).map((d) => <path pathLength="1" d={d} />)}</svg>
+      <svg class="tall" viewBox="0 0 340 560" fill="none" aria-hidden="true">{strands(tall, true).map((d) => <path pathLength="1" d={d} />)}</svg>
+      <div class="plate"><Image src={noodles} alt="" widths={[200, 400]} sizes="(max-width: 44rem) 38vw, 15vw" /></div>
+      <ol role="list" aria-label="How to find us">
+        {stops.map((name, i) => (
+          <li class:list={['stop', { low: i === 1 }]} style={`--x:${wide[i + 1][0] / 12}%;--y:${wide[i + 1][1] / 2.9}%;--tx:${tall[i + 1][1] / 3.4}%;--ty:${tall[i + 1][0] / 5.6}%`}><span class="display">{name}</span></li>
+        ))}
+      </ol>
+      <div class="hut"><img src="/favicon.svg" alt="Vanchu Hut, Block H" width="600" height="416" loading="lazy" /></div>
     </div>
     <div class="info">
       <p class="lede"><strong>{site.street}, {site.city} {site.postalCode}</strong></p>
@@ -22,18 +49,33 @@ import { site } from '../../lib/site';
 </section>
 <style>
   .visit { padding: var(--section) 0 0; overflow: clip; }
-  .map { position: relative; margin: 2rem 0 1rem; }
-  svg { width: 100%; overflow: visible; }
-  path { stroke: var(--yellow); stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1; }
+  .map { position: relative; margin: 1.25rem 0 0; }
+  svg { display: block; width: 100%; overflow: visible; }
+  path { stroke: var(--yellow); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  path { transition: stroke-dashoffset 1.3s cubic-bezier(0.5, 0, 0.3, 1); }
+  :global(.anim) .map:not(.go) path { stroke-dashoffset: 1; }
+  path:nth-child(even) { stroke: #ee9400; }
   .tall { display: none; }
-  .pin { position: absolute; left: 90%; top: 65%; width: clamp(7rem, 13vw, 12rem); translate: -50% 0; }
-  .info { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 1.5rem 3rem; align-items: start; margin-top: 3rem; }
+  .plate, .hut { position: absolute; top: 50%; width: 15.5%; translate: -50% -50%; }
+  .plate { left: calc(100% / 12); }
+  .plate :global(img) { width: 100%; height: auto; filter: drop-shadow(0 0.7rem 0.7rem rgb(44 4 7 / 0.35)); }
+  .hut { left: calc(1100% / 12); aspect-ratio: 1; display: grid; place-items: center; border: 0.6rem solid var(--red); border-radius: 50%; background: var(--white); box-shadow: 0 0.7rem 1rem rgb(44 4 7 / 0.25); }
+  .hut img { width: 70%; }
+  .stop { position: absolute; left: var(--x); top: var(--y); width: 1.7rem; height: 1.7rem; margin: -0.85rem; border: 0.4rem solid var(--red); border-radius: 50%; background: var(--white); }
+  .stop span { position: absolute; left: 50%; bottom: calc(100% + 1.1rem); translate: -50% 0; width: max-content; max-width: 13em; font-size: clamp(1.15rem, 0.8rem + 0.7vw, 1.6rem); line-height: 1.12; text-align: center; }
+  .stop.low span { bottom: auto; top: calc(100% + 1.1rem); }
+  .info { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 1.5rem 3rem; align-items: start; margin-top: 2rem; }
   .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   @media (max-width: 70rem) { .info { grid-template-columns: 1fr 1fr; } .acts { grid-column: 1 / -1; } }
   @media (max-width: 44rem) {
-    .wide { display: none; } .tall { display: block; } path { stroke-width: 15; }
-    .pin { left: 59%; top: 80%; width: 9.5rem; }
-    .info { grid-template-columns: 1fr; margin-top: 5.5rem; }
+    .wide { display: none; } .tall { display: block; }
+    .map { max-width: 26rem; margin-inline: auto; }
+    .plate, .hut { left: 50%; width: 38%; }
+    .plate { top: calc(6500% / 560); } .hut { top: calc(49500% / 560); }
+    .stop { left: var(--tx); top: var(--ty); }
+    .stop span, .stop.low span { bottom: auto; top: 50%; left: calc(100% + 1.1rem); translate: 0 -50%; max-width: 9.5em; font-size: 1.2rem; text-align: left; }
+    .stop.low span { left: auto; right: calc(100% + 1.1rem); text-align: right; }
+    .info { grid-template-columns: 1fr; margin-top: 2rem; }
   }
 </style>
 <script>
@@ -41,10 +83,12 @@ import { site } from '../../lib/site';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.fromTo('.visit path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.visit .map', start: 'top 85%', end: 'bottom 60%', scrub: 0.6 } });
-    gsap.fromTo('.visit .pin', { scale: 0.6, rotate: -14 }, { scale: 1, rotate: 0, ease: 'back.out(2.5)', duration: 0.7, scrollTrigger: { trigger: '.visit .map', start: 'bottom 72%', toggleActions: 'play none none reverse' } });
-    gsap.fromTo('.bill', { yPercent: -88 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.slot', start: 'top 80%', end: 'top 30%', scrub: 0.4 } });
-    gsap.to('.hero .table', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
+    gsap.fromTo('.bill', { yPercent: -88 }, { yPercent: 0, ease: 'power2.out', duration: 0.9, scrollTrigger: { trigger: '.slot', start: 'top 80%', once: true } });
   });
+  // The noodles draw in once. Everything else on the route is always there, so it never looks half finished.
+  const map = document.querySelector('.visit .map')!;
+  new IntersectionObserver(([e], io) => {
+    if (e.isIntersecting) { io.disconnect(); map.classList.add('go'); }
+  }, { threshold: 0.35 }).observe(map);
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 </script>

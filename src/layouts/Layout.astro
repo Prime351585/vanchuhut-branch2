@@ -6,6 +6,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ChatHelper from '../components/ChatHelper.astro';
 import shareDefault from '../assets/share.png';
+import table from '../assets/real/combo-b.webp';
+import room from '../assets/DineIn.webp';
+import front from '../assets/blogImages/blog1.webp';
 import { site } from '../lib/site';
 
 interface Props {
@@ -13,29 +16,49 @@ interface Props {
   description: string;
   image?: ImageMetadata;
   type?: 'website' | 'article';
+  imageAlt?: string;
   schema?: object[];
+  /** Kind of page, for structured data */
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  /** Path from Home down to this page: [name, path] */
+  crumbs?: [string, string][];
+  published?: Date;
+  section?: string;
   noindex?: boolean;
   unroll?: boolean;
 }
-const { title, description, image = shareDefault, type = 'website', schema = [], noindex = false, unroll = false } = Astro.props;
+const { title, description, image = shareDefault, type = 'website', imageAlt = 'Vanchu Hut: momos, chowmein and chilli potato', schema = [], pageType = 'WebPage', crumbs = [], published, section, noindex = false, unroll = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const share = await getImage({ src: image, width: 1200, format: 'jpg', layout: 'none' });
 const shareUrl = new URL(share.src, Astro.site).href;
 
+// ---- Structured data ----
+const abs = (p: string) => new URL(p, Astro.site).href;
+const RESTAURANT = `${Astro.site}#restaurant`, WEBSITE = `${Astro.site}#website`;
+const photo = async (src: ImageMetadata, width: number, height: number, position = 'center') =>
+  abs((await getImage({ src, width, height, fit: 'cover', position, format: 'jpg', layout: 'none' })).src);
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
 const restaurant = {
   '@type': 'Restaurant',
-  '@id': `${Astro.site}#restaurant`,
+  '@id': RESTAURANT,
   name: site.name,
+  description: 'Family-friendly Indo-Chinese restaurant in Pratap Vihar, Ghaziabad, serving momos, chowmein, fried rice, Manchurian and chaap.',
   url: String(Astro.site),
-  logo: new URL('/logo.png', Astro.site).href,
-  image: shareUrl,
+  logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 600, height: 416 },
+  // Real photos in the three shapes Google asks for: square, 4:3 and 16:9
+  image: [await photo(table, 860, 860), await photo(room, 1200, 900), await photo(front, 1020, 574, 'top')],
   telephone: site.phone,
   email: site.email,
   priceRange: '₹50–₹380',
+  currenciesAccepted: 'INR',
   servesCuisine: ['Indo-Chinese', 'Chinese'],
-  menu: new URL('/menu/', Astro.site).href,
-  acceptsReservations: true,
+  menu: abs('/menu/'),
+  hasMenu: { '@type': 'Menu', '@id': `${Astro.site}menu/#menu`, url: abs('/menu/') },
+  acceptsReservations: abs('/reservation/'),
+  hasMap: site.directions,
   sameAs: [site.facebook, site.instagram],
+  contactPoint: { '@type': 'ContactPoint', telephone: site.phone, email: site.email, contactType: 'customer service', areaServed: 'IN' },
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.street,
@@ -45,14 +68,32 @@ const restaurant = {
     addressCountry: 'IN',
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: `${site.opens}:00`,
-    closes: `${site.closes}:00`,
-  },
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens: `${site.opens}:00`, closes: `${site.closes}:00` },
+  potentialAction: [
+    { '@type': 'OrderAction', target: abs('/menu/') },
+    { '@type': 'ReserveAction', target: abs('/reservation/'), result: { '@type': 'FoodEstablishmentReservation', name: 'Book a table' } },
+  ],
 };
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [restaurant, ...schema] }).replace(/</g, '\\u003c');
+const website = { '@type': 'WebSite', '@id': WEBSITE, name: site.name, alternateName: ['VanchuHut', 'vanchuhut.in'], url: String(Astro.site), inLanguage: 'en-IN', publisher: { '@id': RESTAURANT } };
+const trail = crumbs.length ? [['Home', '/'], ...crumbs] : [];
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  '@id': `${canonical}#breadcrumb`,
+  itemListElement: trail.map(([name, path], n) => ({ '@type': 'ListItem', position: n + 1, name, item: abs(path) })),
+};
+const webpage = {
+  '@type': pageType,
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': WEBSITE },
+  ...(type === 'website' && { about: { '@id': RESTAURANT } }),
+  primaryImageOfPage: { '@type': 'ImageObject', url: shareUrl, width: share.attributes.width, height: share.attributes.height },
+  ...(trail.length && { breadcrumb: { '@id': `${canonical}#breadcrumb` } }),
+};
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [restaurant, website, webpage, ...(trail.length ? [breadcrumb] : []), ...schema] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -62,9 +103,12 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [restaur
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="msvalidate.01" content="F8B02311E33C331C5899D6F0FE457C18" />
     <meta property="og:site_name" content={site.name} />
@@ -72,8 +116,18 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [restaur
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content={shareUrl} />
+    <meta property="og:image:width" content={String(share.attributes.width)} />
+    <meta property="og:image:height" content={String(share.attributes.height)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {section && <meta property="article:section" content={section} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-text" preload />
     <Font cssVariable="--font-signs" />

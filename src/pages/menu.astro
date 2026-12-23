@@ -10,21 +10,24 @@ const schema = [{
   '@type': 'Menu',
   '@id': `${Astro.site}menu/#menu`,
   name: 'Vanchu Hut menu',
+  url: `${Astro.site}menu/`,
+  inLanguage: 'en-IN',
   hasMenuSection: menu.map((c) => ({
     '@type': 'MenuSection',
     name: c.name,
+    url: `${Astro.site}menu/#${c.slug}`,
     hasMenuItem: c.dishes.map((d) => ({
       '@type': 'MenuItem',
       name: d.name,
       ...(d.note && { description: d.note }),
       ...(d.diet === 'veg' && { suitableForDiet: 'https://schema.org/VegetarianDiet' }),
-      offers: [...(d.half ? [{ '@type': 'Offer', name: 'Half', price: d.half, priceCurrency: 'INR' }] : []), { '@type': 'Offer', name: 'Full', price: d.full, priceCurrency: 'INR' }],
+      offers: [...(d.half ? [{ '@type': 'Offer', name: 'Half', price: d.half, priceCurrency: 'INR' }] : []), { '@type': 'Offer', ...(d.half && { name: 'Full' }), price: d.full, priceCurrency: 'INR' }],
     })),
   })),
 }];
 const dietName = { veg: 'Vegetarian', egg: 'Contains egg', chicken: 'Non-vegetarian' };
 ---
-<Layout title="Menu and Prices | Vanchu Hut, Pratap Vihar" description="The full Vanchu Hut menu with prices: momos from ₹50, chowmein, fried rice, Manchurian, chaap, soups and combos. Veg and non-veg. Order on WhatsApp." schema={schema}>
+<Layout crumbs={[['Menu', '/menu/']]} title="Menu and Prices | Vanchu Hut, Pratap Vihar" description="The full Vanchu Hut menu with prices: momos from ₹50, chowmein, fried rice, Manchurian, chaap, soups and combos. Veg and non-veg. Order on WhatsApp." schema={schema}>
   <PageHead title="The menu">
     <p>Tap a price to add it to your order, then send the list to us on WhatsApp. Or just browse and call <a class="link" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
   </PageHead>
@@ -116,6 +119,7 @@ const dietName = { veg: 'Vegetarian', egg: 'Contains egg', chicken: 'Non-vegetar
   .buy button:hover { background: var(--yellow); }
   .buy small { font-size: 0.9rem; font-weight: 600; }
   .buy .price { font-size: 1.3rem; }
+  .buy button:not(.has) .price::after { content: '+'; margin-left: 0.2em; color: var(--red); }
   .buy button.has { background: var(--red); border-color: var(--red); color: var(--white); }
   .buy button.has::after { content: attr(data-n); position: absolute; top: -0.6rem; right: -0.45rem; min-width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 1rem; background: var(--ink); color: var(--white); font-weight: 800; font-size: 0.95rem; }
   .none { padding: 5rem 0; }
@@ -144,6 +148,11 @@ const dietName = { veg: 'Vegetarian', egg: 'Contains egg', chicken: 'Non-vegetar
   .fine { color: var(--ink-2); }
   .clear { justify-self: start; min-height: 2.75rem; }
 
+  /* Where the chat button would sit on top of the prices, the menu goes without it */
+  @media (max-width: 80rem) {
+    :global(body:has(#tools) .chat .open) { display: none; }
+    .bar { margin-left: 0; width: min(30rem, calc(100vw - 2rem)); }
+  }
   @media (max-width: 60rem) {
     .cat { grid-template-columns: 1fr; gap: 0.75rem; }
     .title { position: static; display: flex; align-items: center; gap: 1rem; }
@@ -241,5 +250,7 @@ const dietName = { veg: 'Vegetarian', egg: 'Contains egg', chicken: 'Non-vegetar
     window.open(waLink(text), '_blank', 'noopener');
   });
   paint();
-  if (location.hash === '#order') { history.replaceState(null, '', location.pathname); open(); }
+  const fromHash = () => { if (location.hash === '#order') { history.replaceState(null, '', location.pathname); open(); } };
+  addEventListener('hashchange', fromHash);
+  fromHash();
 </script>

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import LazySusan from '../components/home/LazySusan.astro';
+import Hero from '../components/home/Hero.astro';
 import PriceBoard from '../components/home/PriceBoard.astro';
 import NeonWall from '../components/home/NeonWall.astro';
 import Ticket from '../components/home/Ticket.astro';
@@ -18,7 +18,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.publishDate -
   title="Vanchu Hut | Chinese Restaurant in Pratap Vihar, Ghaziabad"
   description="Chowmein, momos, chilli potato and Manchurian in Pratap Vihar, Ghaziabad. Half plates from ₹50. Dine in, take away or order on WhatsApp, 12 PM to 10 PM."
 >
-  <LazySusan />
+  <Hero />
   <PriceBoard />
   <Ticket />
   <Kitchen />
@@ -38,4 +38,9 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.publishDate -
   .posts { padding-top: var(--section); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
   .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 2rem; }
+  @media (max-width: 40rem) {
+    .three { gap: 1.25rem; }
+    .three :global(article a) { grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; }
+    .three :global(article .pic) { aspect-ratio: 1.4; border-radius: 0.4rem 0.4rem 1.2rem 1.2rem; }
+  }
 </style>

@@ -20,12 +20,15 @@ const mins = Math.max(2, Math.round((post.body ?? '').split(/\s+/).length / 220)
 const date = d.publishDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const org = { '@id': `${Astro.site}#restaurant` };
-const schema = [
-  { '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.publishDate.toISOString(), image: new URL(d.image.src, Astro.site).href, mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Vanchu Hut', url: String(Astro.site) }, publisher: org },
-  { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Blog', '/blogs/'], [d.title, Astro.url.pathname]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(p, Astro.site).href })) },
-];
+const words = (post.body ?? '').split(/\s+/).length;
+const schema = [{
+  '@type': 'BlogPosting', '@id': `${url}#post`, headline: d.title, description: d.description, datePublished: d.publishDate.toISOString(), inLanguage: 'en-IN', articleSection: d.category, wordCount: words,
+  image: { '@type': 'ImageObject', url: new URL(d.image.src, Astro.site).href, width: d.image.width, height: d.image.height, caption: d.imageAlt },
+  mainEntityOfPage: { '@id': `${url}#webpage` }, isPartOf: { '@id': `${Astro.site}blogs/#blog` },
+  author: { '@type': 'Organization', name: 'Vanchu Hut', url: `${Astro.site}about/` }, publisher: org,
+}];
 ---
-<Layout title={d.metaTitle} description={d.description} image={d.image} type="article" schema={schema}>
+<Layout title={d.metaTitle} description={d.description} image={d.image} imageAlt={d.imageAlt} type="article" published={d.publishDate} section={d.category} crumbs={[['Blog', '/blogs/'], [d.title, Astro.url.pathname]]} schema={schema}>
   <article>
     <header>
       <div class="wrap">
@@ -49,7 +52,7 @@ const schema = [
 <style>
   header { background: var(--yellow); padding: calc(var(--awning-h) + clamp(2rem, 4vw, 4rem)) 0 clamp(6rem, 13vw, 12rem); }
   nav { margin-bottom: 1.2rem; }
-  h1 { font-size: clamp(1.75rem, 1.05rem + 3vw, 4rem); line-height: 1.1; max-width: 20em; }
+  h1 { font-size: clamp(1.75rem, 1.05rem + 3vw, 3.3rem); line-height: 1.1; max-width: 20em; }
   header p { margin-top: 1.2rem; }
   .cover { margin-top: clamp(-9.5rem, -10.5vw, -4.5rem); }
   .cover :global(img) { width: 100%; max-width: 62rem; max-height: 36rem; object-fit: cover; border-radius: 0.6rem 0.6rem 2.6rem 2.6rem; }

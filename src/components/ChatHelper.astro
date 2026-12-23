@@ -17,6 +17,8 @@
   .chat .panel { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(25rem, calc(100vw - 2rem)); height: min(38rem, calc(100dvh - 2rem)); display: flex; flex-direction: column; background: var(--white); color: var(--ink); border-radius: 0.8rem; overflow: hidden; box-shadow: 0 1rem 3rem rgb(44 4 7 / 0.45); }
   .chat .panel header { display: flex; justify-content: space-between; align-items: center; background: var(--red); color: var(--white); padding: 0.4rem 0.4rem 0.4rem 1.1rem; }
   .chat .panel h2 { font-size: 1.25rem; }
+  /* A phone on its side with the keyboard up: keep room for the answer */
+  .chat .panel.tight header { display: none; }
   .chat .close { width: 3rem; height: 3rem; border: 0; background: none; font-size: 2rem; line-height: 1; }
   .chat .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; font-size: 1.1rem; line-height: 1.38; }
   .chat .log p { background: var(--yellow-soft); padding: 0.65rem 0.95rem; border-radius: 0.3rem 1rem 1rem 1rem; max-width: 92%; white-space: pre-line; }
@@ -32,9 +34,23 @@
   const root = document.querySelector<HTMLElement>('.chat')!;
   const open = root.querySelector<HTMLButtonElement>('.open')!, panel = root.querySelector<HTMLElement>('.panel')!;
   let started = false;
+
+  // Phone keyboards slide over the page without resizing it, so fit the panel to the part you can still see
+  const seen = window.visualViewport, log = root.querySelector<HTMLElement>('.log')!;
+  const fit = () => {
+    if (!seen || panel.hidden || seen.scale > 1.05) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), gap = rem * (seen.height < 520 ? 0.5 : 1);
+    const h = Math.min(38 * rem, seen.height - 2 * gap), changed = Math.abs(panel.offsetHeight - h) > 1;
+    panel.style.cssText = `top:${seen.offsetTop + seen.height - gap - h}px;bottom:auto;height:${h}px`;
+    panel.classList.toggle('tight', h < 240);
+    if (changed) log.scrollTop = log.scrollHeight;
+  };
+  seen?.addEventListener('resize', fit);
+  seen?.addEventListener('scroll', fit);
   const toggle = async (on: boolean) => {
     panel.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', String(on));
     if (!on) return open.focus();
+    fit();
     root.querySelector<HTMLButtonElement>('.close')!.focus();
     if (!started) { started = true; (await import('../scripts/chat')).start(panel); }
   };

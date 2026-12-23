@@ -5,8 +5,12 @@ import PageHead from '../../components/PageHead.astro';
 import PostCard from '../../components/PostCard.astro';
 const [first, ...rest] = (await getCollection('blog')).sort((a, b) => +b.data.publishDate - +a.data.publishDate);
 const cats = ['All', ...new Set([first, ...rest].map((p) => p.data.category))];
+const schema = [{
+  '@type': 'Blog', '@id': `${Astro.site}blogs/#blog`, name: 'Vanchu Hut blog', url: `${Astro.site}blogs/`, inLanguage: 'en-IN', publisher: { '@id': `${Astro.site}#restaurant` },
+  blogPost: [first, ...rest].map((p) => ({ '@type': 'BlogPosting', '@id': `${Astro.site}blogs/${p.id}/#post`, headline: p.data.title, url: `${Astro.site}blogs/${p.id}/`, datePublished: p.data.publishDate.toISOString() })),
+}];
 ---
-<Layout title="Blog: Indo-Chinese Food Guides | Vanchu Hut, Ghaziabad" description="Guides to Indo-Chinese food from Vanchu Hut in Ghaziabad: what to order, how sauces work, momos, Manchurian, party planning and eating well.">
+<Layout pageType="CollectionPage" crumbs={[['Blog', '/blogs/']]} schema={schema} title="Blog: Indo-Chinese Food Guides | Vanchu Hut, Ghaziabad" description="Guides to Indo-Chinese food from Vanchu Hut in Ghaziabad: what to order, how sauces work, momos, Manchurian, party planning and eating well.">
   <PageHead title="Food worth reading about"><p>What to order, what’s in the sauce, and how to feed a crowd.</p></PageHead>
   <div class="wrap">
     <div class="lead-post"><PostCard post={first} lead level="h2" /></div>
@@ -17,14 +21,35 @@ const cats = ['All', ...new Set([first, ...rest].map((p) => p.data.category))];
 <style>
   .lead-post { padding: clamp(2.5rem, 5vw, 5rem) 0; }
   .cats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
-  .cats button { min-height: 2.9rem; padding: 0.3rem 1.1rem; border: 2px solid var(--ink); border-radius: 0.5rem 0.5rem 1.2rem 1.2rem; background: none; font-weight: 700; }
+  .cats button { min-height: 2.9rem; padding: 0.3rem 1.1rem; border: 2px solid var(--ink); border-radius: 0.5rem 0.5rem 1.2rem 1.2rem; background: none; font-weight: 700; transition: background-color 0.25s, color 0.25s; }
   .cats button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; }
 </style>
 <script>
-  const bs = [...document.querySelectorAll<HTMLButtonElement>('.cats button')], all = document.querySelectorAll<HTMLElement>('main article');
-  bs.forEach((b) => b.addEventListener('click', () => {
+  const bs = [...document.querySelectorAll<HTMLButtonElement>('.cats button')], all = [...document.querySelectorAll<HTMLElement>('.grid article')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), ease = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+  let turn = 0;
+  bs.forEach((b) => b.addEventListener('click', async () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
     bs.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    all.forEach((a) => (a.hidden = b.dataset.c !== 'All' && a.dataset.cat !== b.dataset.c));
+    const mine = ++turn, fits = (a: HTMLElement) => b.dataset.c === 'All' || a.dataset.cat === b.dataset.c;
+    const swap = () => all.forEach((a) => (a.hidden = !fits(a)));
+    if (still.matches) return swap();
+
+    // Posts that don't fit fade away, the ones that stay slide to their new place, and new ones rise in
+    const going = all.filter((a) => !a.hidden && !fits(a)).map((a) => a.animate({ opacity: 0, transform: 'scale(0.96)' }, { duration: 160, easing: 'ease-in', fill: 'forwards' }));
+    if (going.length) await new Promise((r) => setTimeout(r, 160));
+    if (mine !== turn) return going.forEach((g) => g.cancel()); // another tab was picked meanwhile
+    const from = new Map(all.filter((a) => !a.hidden && fits(a)).map((a) => [a, a.getBoundingClientRect()]));
+    all.forEach((a) => a.getAnimations().forEach((x) => x.cancel()));
+    swap();
+    let n = 0;
+    all.filter(fits).forEach((a) => {
+      const was = from.get(a), now = a.getBoundingClientRect();
+      if (was) {
+        const x = was.left - now.left, y = was.top - now.top;
+        if (x || y) a.animate({ transform: [`translate(${x}px, ${y}px)`, 'none'] }, { duration: 450, easing: ease });
+      } else a.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 420, delay: Math.min(n++, 8) * 45, easing: ease, fill: 'backwards' });
+    });
   }));
 </script>

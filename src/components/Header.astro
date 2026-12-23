@@ -13,7 +13,7 @@ const here = Astro.url.pathname;
       </ul>
     </nav>
     <a class="call" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
-    <a class="btn order" href="/menu/">Order<span class="wide"> food</span></a>
+    <a class="btn order" href={here.startsWith('/menu') ? '#tools' : '/menu/'} data-order><span data-empty>Order<span class="wide"> food</span></span><span data-full hidden><span class="wide">Your </span>order <b></b></span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="sheet"><span class="vh">Menu</span><i></i><i></i></button>
   </div>
   <Awning unroll={unroll} />
@@ -21,8 +21,8 @@ const here = Astro.url.pathname;
 <div id="sheet" class="sheet" hidden>
   <nav aria-label="Mobile">
     <ul role="list">
-      <li><a class="display" href="/">Home</a></li>
-      {nav.map((n) => <li><a class="display" href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      <li style="--n:0"><a class="display" href="/">Home</a></li>
+      {nav.map((n, i) => <li style={`--n:${i + 1}`}><a class="display" href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
     </ul>
   </nav>
   <p>{site.hoursDisplay}<br />{site.street}</p>
@@ -40,13 +40,21 @@ const here = Astro.url.pathname;
   .call { font-weight: 700; font-stretch: 85%; text-decoration: none; white-space: nowrap; }
   .call:hover { color: var(--red); }
   .order { min-height: 2.9rem; gap: 0; white-space: pre; }
+  .order b { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; margin-left: 0.3rem; padding: 0 0.35rem; border-radius: 1rem; background: var(--white); color: var(--red); }
+  .order [data-full]::first-letter { text-transform: uppercase; }
   .burger { display: none; width: 2.9rem; height: 2.9rem; border: 0; background: none; position: relative; }
-  .burger i { position: absolute; left: 0.55rem; right: 0.55rem; height: 3px; border-radius: 2px; background: var(--ink); transition: transform 0.3s var(--ease); }
+  .burger i { position: absolute; left: 0.55rem; right: 0.55rem; height: 3px; border-radius: 2px; background: var(--ink); transition: transform 0.4s var(--ease); }
   .burger i:nth-of-type(1) { top: 1.05rem; }
   .burger i:nth-of-type(2) { top: 1.65rem; }
   .burger[aria-expanded='true'] i:nth-of-type(1) { transform: translateY(0.3rem) rotate(45deg); }
   .burger[aria-expanded='true'] i:nth-of-type(2) { transform: translateY(-0.3rem) rotate(-45deg); }
   .sheet { position: fixed; inset: var(--header-h) 0 0; z-index: 49; overflow-y: auto; background: var(--red); color: var(--white); padding: calc(var(--awning-h) + 1.5rem) var(--gutter) 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  /* Rolls down from under the awning, then the links follow; closing is the same in reverse, a little quicker */
+  .sheet { visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path 0.38s cubic-bezier(0.5, 0, 0.3, 1), visibility 0s 0.38s; }
+  .sheet > *, .sheet li { opacity: 0; translate: 0 -1rem; transition: opacity 0.15s, translate 0.3s; }
+  .sheet > nav { opacity: 1; translate: 0; }
+  .sheet.on { visibility: visible; clip-path: inset(0); transition: clip-path 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+  .sheet.on > *, .sheet.on li { opacity: 1; translate: 0 0; transition: opacity 0.35s, translate 0.5s var(--ease); transition-delay: calc(0.1s + var(--n, 6) * 0.045s); }
   .sheet nav { margin: 0; }
   .sheet a.display { display: block; padding: 0.42rem 0; font-size: clamp(1.9rem, 9.5vw, 3.2rem); text-decoration: none; }
   .sheet a[aria-current] { color: var(--yellow-soft); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 3px; }
@@ -58,18 +66,36 @@ const here = Astro.url.pathname;
     .burger { display: block; margin-right: -0.55rem; }
     .order { margin-left: auto; }
   }
+  @media (min-width: 54.01rem) { .sheet { display: none; } }
 </style>
 <script>
+  import { count } from '../scripts/order';
+  // Once something is picked, the order button leads back to it from every page
+  const cart = document.querySelector<HTMLAnchorElement>('[data-order]')!, start = cart.getAttribute('href')!;
+  const tally = () => {
+    const n = count();
+    cart.querySelector<HTMLElement>('[data-empty]')!.hidden = !!n;
+    cart.querySelector<HTMLElement>('[data-full]')!.hidden = !n;
+    cart.querySelector('b')!.textContent = String(n);
+    cart.href = n ? '/menu/#order' : start;
+    if (n) cart.setAttribute('aria-label', `See your order, ${n} item${n === 1 ? '' : 's'}`); else cart.removeAttribute('aria-label');
+  };
+  for (const e of ['order', 'storage', 'pageshow']) addEventListener(e, tally);
+  tally();
+
   const btn = document.querySelector<HTMLButtonElement>('.burger')!;
   const sheet = document.getElementById('sheet')!;
+  // Hidden without this script; from here on CSS shows and hides it, so it can move both ways
+  sheet.hidden = false;
+  const isOpen = () => sheet.classList.contains('on');
   const set = (open: boolean) => {
     btn.setAttribute('aria-expanded', String(open));
-    sheet.hidden = !open;
+    sheet.classList.toggle('on', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
     document.querySelectorAll<HTMLElement>('main, footer, .chat').forEach((e) => (e.inert = open));
   };
-  btn.addEventListener('click', () => set(sheet.hidden));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
+  btn.addEventListener('click', () => set(!isOpen()));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
   matchMedia('(min-width: 54.01rem)').addEventListener('change', () => set(false));
   addEventListener('pageshow', () => set(false));
 </script>

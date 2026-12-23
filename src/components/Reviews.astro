@@ -1,4 +1,5 @@
 ---
+/** Guest reviews as order slips hanging from the kitchen rail. They swing with the scroll. */
 import { site } from '../lib/site';
 const reviews = [
   { name: 'Saurabh Bhatia', text: 'Easily my go-to spot for comfort food in Pratap Vihar. Delicious food at a price that doesn’t hurt your wallet!' },
@@ -7,22 +8,89 @@ const reviews = [
 ];
 ---
 <section class="reviews">
-  <div class="wrap">
-    <h2 class="vh">What guests say</h2>
-    <blockquote class="big">
-      <p class="display">“I have been there maybe 100 times.”</p>
-      <footer>Siddarth Nagpal, Google review</footer>
-    </blockquote>
-    <div class="rest">
-      {reviews.map((r) => <blockquote><p>“{r.text}”</p><footer>{r.name}</footer></blockquote>)}
-    </div>
-    <a class="link" href={site.review}>Been here? Leave us a review</a>
+  <h2 class="display d2 wrap">What guests say</h2>
+  <div class="line">
+    <div class="rail" aria-hidden="true"></div>
+    <ul class="slips" role="list" tabindex="0" aria-label="Guest reviews">
+      <li class="slip big" style="--t:-1deg;--i:0"><blockquote class="paper">
+        <p class="display">“I have been there maybe 100&nbsp;times.”</p>
+        <svg viewBox="0 0 400 74" role="img" aria-label="One hundred tally marks">
+          {/* Twenty bundles of five */}
+          {Array.from({ length: 20 }, (_, i) => {
+            const x = (i % 10) * 40 + 4, y = Math.floor(i / 10) * 40 + 3;
+            return <path d={`M${x + 3} ${y}l-1 27M${x + 10} ${y + 1}l0 26M${x + 17} ${y}l1 27M${x + 24} ${y + 1}l-1 26M${x - 2} ${y + 21}l31 -14`} />;
+          })}
+        </svg>
+        <footer>Siddarth Nagpal, Google review</footer>
+      </blockquote></li>
+      {reviews.map((r, i) => (
+        <li class="slip" style={`--t:${[1.4, -0.8, 1][i]}deg;--i:${i + 1}`}><blockquote class="paper"><p>“{r.text}”</p><footer>{r.name}</footer></blockquote></li>
+      ))}
+      <li class="slip yours" style="--t:-1.6deg;--i:4"><div class="paper"><p class="display">Been here?</p><p>This slip is yours.</p><a class="btn" href={site.review}>Leave us a review</a></div></li>
+    </ul>
   </div>
 </section>
 <style>
-  .reviews { background: var(--yellow); padding: var(--section) 0; }
-  .big p { font-size: clamp(2.2rem, 1rem + 6.4vw, 8rem); max-width: 10.5em; text-wrap: balance; }
-  blockquote footer { margin-top: 0.8rem; font-weight: 700; }
-  .rest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem clamp(2rem, 4vw, 4rem); margin: clamp(2.5rem, 5vw, 5rem) 0 2.5rem; }
-  .rest p { font-size: 1.2rem; }
+  .reviews { background: var(--yellow); padding: clamp(4rem, 7vw, 5.5rem) 0 clamp(2.5rem, 4vw, 3.5rem); overflow: clip; }
+  .line { position: relative; margin-top: 1.8rem; }
+  .rail { position: absolute; z-index: 2; inset: 0 0 auto; height: 1.5rem; background: linear-gradient(#f4f1ee, #b9b2ae 55%, #827a77); box-shadow: 0 0.35rem 0.5rem rgb(44 4 7 / 0.3); }
+  .slips { display: grid; grid-template-columns: 1.75fr repeat(4, 1fr); align-items: start; gap: clamp(1rem, 1.6vw, 1.75rem); padding: 0.9rem var(--gutter) 1.75rem; clip-path: inset(0 0 -2rem); }
+  .slip { transform-origin: 50% 0; rotate: calc(var(--t) + var(--swing, 0) * 1deg); filter: drop-shadow(0 0.5rem 0.5rem rgb(44 4 7 / 0.25)); }
+  .paper {
+    --z: 0.6rem;
+    display: grid; gap: 1.2rem; padding: 2.4rem 1.35rem 2.2rem; background: var(--white);
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 0 100% / calc(var(--z) * 2) var(--z) repeat-x;
+  }
+  .paper p { font-size: 1.3rem; line-height: 1.4; }
+  .paper footer { padding-top: 0.9rem; border-top: 2px dashed rgb(44 4 7 / 0.3); font-weight: 700; line-height: 1.25; }
+  .big .paper { padding-inline: 1.9rem; }
+  .big .paper p { font-size: clamp(2.1rem, 1.2rem + 1.7vw, 3.1rem); line-height: 1.06; }
+  svg { width: 100%; fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; }
+  .yours .paper { justify-items: start; }
+  .yours .paper .display { font-size: 1.75rem; line-height: 1.1; color: var(--red); }
+  .yours .btn { padding-inline: 1rem; }
+
+  /* Each slip is pushed up under the rail in turn when the section arrives */
+  .slip { transition: translate 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--i) * 0.11s); }
+  :global(.anim) .slips:not(.go) .slip { translate: 0 -115%; }
+
+  /* Not enough room for five: the rail slides instead */
+  @media (max-width: 74rem) {
+    .slips { grid-template-columns: min(80vw, 25rem) repeat(4, min(66vw, 17rem)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; clip-path: none; }
+    .slips::-webkit-scrollbar { display: none; }
+    .slip { scroll-snap-align: start; }
+  }
 </style>
+<script>
+  document.querySelectorAll<HTMLElement>('.slips').forEach((rail) => {
+    const slips = [...rail.children] as HTMLElement[];
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); rail.classList.add('go');
+    }, { threshold: 0.2 }).observe(rail);
+
+    if (!document.documentElement.classList.contains('anim')) return;
+    // A light spring per slip: scrolling pushes it, then it settles. Nothing runs once they hang still.
+    const s = slips.map((_, i) => ({ a: 0, v: 0, k: 0.022 + (i % 3) * 0.006, max: i ? 2.4 : 1.4 }));
+    let seen = false, running = false, y = scrollY, x = 0;
+    const tick = () => {
+      let busy = false;
+      s.forEach((p, i) => {
+        p.v = (p.v - p.a * p.k) * 0.95; p.a = Math.max(-p.max, Math.min(p.max, p.a + p.v));
+        if (Math.abs(p.a) + Math.abs(p.v) > 0.02) busy = true; else p.a = p.v = 0;
+        slips[i].style.setProperty('--swing', p.a.toFixed(2));
+      });
+      running = busy && seen;
+      if (running) requestAnimationFrame(tick);
+    };
+    const push = (d: number) => {
+      if (!seen) return;
+      const f = Math.max(-0.35, Math.min(0.35, d * 0.006));
+      s.forEach((p, i) => { p.v += f * (i % 2 ? -1 : 1); });
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; y = scrollY; }).observe(rail);
+    addEventListener('scroll', () => { push(scrollY - y); y = scrollY; }, { passive: true });
+    rail.addEventListener('scroll', () => { const d = rail.scrollLeft - x; x = rail.scrollLeft; s.forEach((p) => { p.v += Math.max(-0.35, Math.min(0.35, d * 0.02)); }); push(0); }, { passive: true });
+  });
+</script>
