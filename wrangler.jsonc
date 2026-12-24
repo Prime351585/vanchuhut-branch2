@@ -3,6 +3,8 @@
   // Static site on Cloudflare Workers. Cloudflare runs `npm run build`, then `npx wrangler deploy`.
   "name": "vanchuhut",
   "compatibility_date": "2026-12-01",
+  // The live address. It needs the proxied (orange cloud) DNS record for vanchuhut.in to stay in place. www is sent here by a redirect rule in the Cloudflare dashboard.
+  "routes": [{ "pattern": "vanchuhut.in/*", "zone_name": "vanchuhut.in" }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
