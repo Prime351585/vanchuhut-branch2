@@ -40,7 +40,7 @@ Your health and safety matter to us. Vanchu Hut offers contactless delivery for 
 
 ## Ready to Order? Here's How
 
-Convinced? Great! Ordering from Vanchu Hut is simple. Visit vanchuhut.in, click on the Order Online button, and start building your meal. Not sure what to get? Our best starters guide and party planning guide can help you decide. For large orders or special requests, call us at +919971135534. We're located at H-70, Sector 12, Santosh Medical Intersection, Pratap Vihar, Ghaziabad, and we're open Mon-Fri 11 AM-10 PM, Sat-Sun 12 PM-11 PM. So what are you waiting for? Tonight, skip the kitchen and let Vanchu Hut bring the best Chinese food in Ghaziabad to your door. Your perfect evening starts with one click.
+Convinced? Great! Ordering from Vanchu Hut is simple. Visit vanchuhut.in, click on the Order Online button, and start building your meal. Not sure what to get? Our best starters guide and party planning guide can help you decide. For large orders or special requests, call us at +919971135534. We're located at H-70, Sector 12, Santosh Medical Intersection, Pratap Vihar, Ghaziabad, and we're open 12 PM-10 PM every day, except the 2nd and 4th Tuesday of the month. So what are you waiting for? Tonight, skip the kitchen and let Vanchu Hut bring the best Chinese food in Ghaziabad to your door. Your perfect evening starts with one click.
 
 ## FAQs Related to Ordering Chinese Food Online
 

@@ -62,6 +62,6 @@ Planning a Chinese food party at home doesn't have to be complicated. With the r
 
 **Phone:** +91 9971135534
 
-**Hours:** Mon-Fri 11AM-10PM, Sat-Sun 12PM-11PM
+**Hours:** 12 PM-10 PM every day (closed on the 2nd and 4th Tuesday of the month)
 
 [View Our Menu](/menu/) [Contact Us](/contact/)
