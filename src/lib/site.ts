@@ -5,6 +5,8 @@ export const site = {
   phoneDisplay: '+91 99711 35534',
   whatsapp: '919971135534',
   email: 'vanchuhut@gmail.com',
+  /** Who made the website: shown at the very bottom of every page. */
+  creator: { name: 'Harsh Maurya', url: 'https://github.com/Prime351585' },
   street: 'H-70, Sector 12, Santosh Medical Intersection, Pratap Vihar',
   city: 'Ghaziabad',
   region: 'Uttar Pradesh',

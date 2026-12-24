@@ -23,7 +23,10 @@ import HutRoof from './HutRoof.astro';
           <li><a href={site.facebook}>Facebook</a></li>
         </ul>
       </div>
-      <p class="fine">© {new Date().getFullYear()} Vanchu Hut, Ghaziabad</p>
+      <div class="fine">
+        <p>© {new Date().getFullYear()} Vanchu Hut, Ghaziabad</p>
+        <p>Created by {site.creator.url ? <a class="link" href={site.creator.url}>{site.creator.name}</a> : <strong>{site.creator.name}</strong>}</p>
+      </div>
     </div>
   </div>
 </footer>
@@ -37,5 +40,5 @@ import HutRoof from './HutRoof.astro';
   ul { columns: 2; column-gap: 2rem; }
   ul a { display: inline-block; padding: 0.22rem 0; text-decoration: none; }
   ul a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .fine { margin-top: 3.5rem; }
+  .fine { display: flex; flex-wrap: wrap; gap: 0.3rem 2.5rem; margin-top: 3.5rem; }
 </style>
