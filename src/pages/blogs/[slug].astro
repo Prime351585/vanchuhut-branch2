@@ -17,12 +17,13 @@ const { Content, headings } = await render(post);
 const d = post.data;
 const toc = headings.filter((h) => h.depth === 2);
 const mins = Math.max(2, Math.round((post.body ?? '').split(/\s+/).length / 220));
-const date = d.publishDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const day = (x: Date) => x.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const date = day(d.publishDate);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const org = { '@id': `${Astro.site}#restaurant` };
 const words = (post.body ?? '').split(/\s+/).length;
 const schema = [{
-  '@type': 'BlogPosting', '@id': `${url}#post`, headline: d.title, description: d.description, datePublished: d.publishDate.toISOString(), inLanguage: 'en-IN', articleSection: d.category, wordCount: words,
+  '@type': 'BlogPosting', '@id': `${url}#post`, headline: d.title, description: d.description, datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString(), inLanguage: 'en-IN', articleSection: d.category, wordCount: words,
   image: { '@type': 'ImageObject', url: new URL(d.image.src, Astro.site).href, width: d.image.width, height: d.image.height, caption: d.imageAlt },
   mainEntityOfPage: { '@id': `${url}#webpage` }, isPartOf: { '@id': `${Astro.site}blogs/#blog` },
   author: { '@type': 'Organization', name: 'Vanchu Hut', url: `${Astro.site}about/` }, publisher: org,
@@ -34,7 +35,7 @@ const schema = [{
       <div class="wrap">
         <nav aria-label="Breadcrumb"><a class="link" href="/blogs/">Blog</a> / {d.category}</nav>
         <h1 class="display">{d.title}</h1>
-        <p><time datetime={d.publishDate.toISOString().slice(0, 10)}>{date}</time>, {mins} minute read</p>
+        <p><time datetime={d.publishDate.toISOString().slice(0, 10)}>{date}</time>{d.updatedDate && <>, updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{day(d.updatedDate)}</time></>}, {mins} minute read</p>
       </div>
     </header>
     <div class="wrap cover"><Image src={d.image} alt={d.imageAlt} width={1200} widths={[480, 800, 1200]} sizes="(max-width: 70rem) 92vw, 62rem" loading="eager" fetchpriority="high" /></div>
@@ -74,6 +75,7 @@ const schema = [{
   .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: 1.08rem; line-height: 1.35; }
   .prose :global(:is(th, td)) { padding: 0.65rem 1rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(44 4 7 / 0.25); min-width: 8rem; }
   .prose :global(th) { border-bottom: 3px solid var(--ink); }
+  @media (max-width: 40rem) { .prose :global(:is(th, td)) { min-width: 5.2rem; padding-right: 0.7rem; } }
   .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: var(--yellow); padding: 1.5rem 1.75rem; border-radius: 0.6rem 0.6rem 2rem 2rem; margin-top: 3rem; }
   .cta .display { font-size: 1.7rem; }
   .more { padding-top: var(--section); }

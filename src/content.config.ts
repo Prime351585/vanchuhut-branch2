@@ -10,7 +10,7 @@ const blog = defineCollection({
       title: z.string(),
       metaTitle: z.string(),
       description: z.string(),
-      publishDate: z.coerce.date(),
+      publishDate: z.coerce.date(), updatedDate: z.coerce.date().optional(),
       image: image(),
       imageAlt: z.string(),
       category: z.enum(['Dishes', 'Ordering', 'Kitchen notes', 'Occasions', 'Eating well']),

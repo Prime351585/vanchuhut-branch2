@@ -15,6 +15,10 @@
       "type": "string",
       "format": "date-time"
     },
+    "updatedDate": {
+      "type": "string",
+      "format": "date-time"
+    },
     "image": {
       "type": "string"
     },
