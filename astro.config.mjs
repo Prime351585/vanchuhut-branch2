@@ -38,9 +38,41 @@ const securityPolicy = () => ({
   },
 });
 
+/** Old addresses Google still asks for, and the closest page that exists today. */
+const moved = {
+  '/reserve': '/reservation/',
+  '/blogs/top-chinese-dishes-for-summer': '/blogs/10-popular-chinese-dishes-you-need-to-try/',
+};
+
+/**
+ * Writes _redirects after each build. Cloudflare sends /menu to /menu/ by itself, but as a temporary move;
+ * listing each page makes it permanent, which is what search engines should see.
+ */
+const permanentRedirects = () => ({
+  name: 'permanent-redirects',
+  hooks: {
+    /** @param {{ dir: URL }} built */
+    'astro:build:done': async ({ dir }) => {
+      const out = fileURLToPath(dir);
+      const pages = (await readdir(out, { recursive: true }))
+        .map((f) => '/' + f.replaceAll('\\', '/'))
+        .filter((f) => f.endsWith('/index.html') && f !== '/index.html')
+        .map((f) => f.slice(0, -'/index.html'.length))
+        .sort();
+      for (const to of Object.values(moved))
+        if (!pages.includes(to.slice(0, -1))) throw new Error(`Redirect target ${to} does not exist`);
+      const lines = [
+        ...Object.entries(moved).flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`]),
+        ...pages.map((page) => `${page} ${page}/ 301`),
+      ];
+      await writeFile(out + '_redirects', lines.join('\n') + '\n');
+    },
+  },
+});
+
 export default defineConfig({
   site: 'https://vanchuhut.in',
-  integrations: [sitemap(), securityPolicy()],
+  integrations: [sitemap(), securityPolicy(), permanentRedirects()],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   image: { layout: 'constrained', responsiveStyles: false },
   fonts: [
